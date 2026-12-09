@@ -1,0 +1,362 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #772432;
+  --color-on-primary: #F7F5F0;
+  --color-primary-container: #F3DCC0;
+  --color-on-primary-container: #2A2220;
+  --color-secondary: #C6A46A;
+  --color-on-secondary: #2A2220;
+  --color-ink: #2A2220;
+  --color-surface: #F7F5F0;
+  --color-on-surface: #202020;
+  --color-on-surface-variant: #5F5852;
+  --color-surface-card: #FFFFFF;
+  --color-on-surface-card: #202020;
+  --color-blob-peach: #F3DCC0;
+  --color-blob-rose: #EBCFC8;
+  --color-blob-sand: #E8DCC4;
+  --color-warm-grey: #A9A29A;
+
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-card: 28px;
+  --radius-full: 9999px;
+
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --spacing-3xl: 64px;
+  --spacing-section: 96px;
+
+  /* Explicit container scale so max-w-xs..3xl never collide with custom spacing tokens */
+  --container-xs: 20rem;
+  --container-sm: 24rem;
+  --container-md: 28rem;
+  --container-lg: 32rem;
+  --container-xl: 36rem;
+  --container-2xl: 42rem;
+  --container-3xl: 48rem;
+  --container-4xl: 56rem;
+  --container-5xl: 64rem;
+  --container-6xl: 72rem;
+  --container-7xl: 80rem;
+
+  --font-display: "Anton", sans-serif;
+  --font-headline: "DM Sans", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-accent: "Instrument Serif", serif;
+  --font-caption: "Instrument Serif", serif;
+  --font-label: "DM Sans", sans-serif;
+
+  /* Native Tailwind v4 typography tokens so md:/lg: responsive variants work cleanly */
+  --text-display-xl: 96px;
+  --text-display-xl--line-height: 88px;
+  --text-display-xl--letter-spacing: -1.5px;
+  --text-display-xl--font-weight: 400;
+
+  --text-display-xl-mobile: 32px;
+  --text-display-xl-mobile--line-height: 32px;
+  --text-display-xl-mobile--letter-spacing: -0.5px;
+  --text-display-xl-mobile--font-weight: 400;
+
+  --text-display-lg: 72px;
+  --text-display-lg--line-height: 66px;
+  --text-display-lg--letter-spacing: -1px;
+  --text-display-lg--font-weight: 400;
+
+  --text-display-lg-mobile: 30px;
+  --text-display-lg-mobile--line-height: 30px;
+  --text-display-lg-mobile--letter-spacing: -0.5px;
+  --text-display-lg-mobile--font-weight: 400;
+
+  --text-display-md: 48px;
+  --text-display-md--line-height: 46px;
+  --text-display-md--letter-spacing: -0.5px;
+  --text-display-md--font-weight: 400;
+
+  --text-display-md-mobile: 26px;
+  --text-display-md-mobile--line-height: 28px;
+  --text-display-md-mobile--letter-spacing: -0.25px;
+  --text-display-md-mobile--font-weight: 400;
+
+  --text-headline-sm: 24px;
+  --text-headline-sm--line-height: 30px;
+  --text-headline-sm--letter-spacing: -0.25px;
+  --text-headline-sm--font-weight: 700;
+
+  --text-body-lg: 18px;
+  --text-body-lg--line-height: 28px;
+  --text-body-lg--letter-spacing: 0px;
+  --text-body-lg--font-weight: 400;
+
+  --text-body-md: 16px;
+  --text-body-md--line-height: 26px;
+  --text-body-md--letter-spacing: 0px;
+  --text-body-md--font-weight: 400;
+
+  --text-accent-serif: 20px;
+  --text-accent-serif--line-height: 26px;
+  --text-accent-serif--letter-spacing: 0px;
+  --text-accent-serif--font-weight: 400;
+
+  --text-caption: 16px;
+  --text-caption--line-height: 22px;
+  --text-caption--letter-spacing: 0.2px;
+  --text-caption--font-weight: 400;
+
+  --text-label-lg: 14px;
+  --text-label-lg--line-height: 18px;
+  --text-label-lg--letter-spacing: 1.1px;
+  --text-label-lg--font-weight: 700;
+
+  --text-label-sm: 12px;
+  --text-label-sm--line-height: 16px;
+  --text-label-sm--letter-spacing: 1px;
+  --text-label-sm--font-weight: 700;
+
+  /* Native Tailwind v4 shadows so hover: and group-hover: variants work */
+  --shadow-hard: 5px 5px 0px #2A2220;
+  --shadow-hard-sm: 3px 3px 0px #2A2220;
+  --shadow-hard-lg: 9px 9px 0px #2A2220;
+  --shadow-nav: 0 8px 24px rgba(42, 34, 32, 0.08);
+}
+
+@utility paper-dots {
+  background-image: radial-gradient(rgba(169, 162, 154, 0.35) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+@utility ghost-outline {
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(169, 162, 154, 0.25);
+}
+
+@utility ghost-outline-mobile {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(169, 162, 154, 0.28);
+}
+
+@utility blob-shape-1 {
+  border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%;
+}
+
+@utility blob-shape-2 {
+  border-radius: 42% 58% 46% 54% / 58% 42% 56% 44%;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 24s linear infinite;
+}
+
+@keyframes drifter-breathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-2.5px) scale(1.01);
+  }
+}
+
+@keyframes drifter-walk {
+  0%, 100% {
+    transform: translateY(0px) rotate(-1.4deg);
+  }
+  50% {
+    transform: translateY(-3.5px) rotate(1.4deg);
+  }
+}
+
+@keyframes drifter-sway {
+  0%, 100% {
+    transform: rotate(-1.8deg) translateX(-1px);
+  }
+  50% {
+    transform: rotate(1.8deg) translateX(1px) translateY(-1.5px);
+  }
+}
+
+@keyframes drifter-stride {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-1.8deg) scale(1.02);
+  }
+}
+
+@keyframes drifter-celebrate {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  40% {
+    transform: translateY(-3.5px) rotate(-2.5deg) scale(1.025);
+  }
+  70% {
+    transform: translateY(-1.5px) rotate(2deg) scale(1.015);
+  }
+}
+
+@keyframes bubble-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(5px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+}
+
+.animate-drifter-idle {
+  animation: drifter-breathe 4.4s ease-in-out infinite;
+}
+
+.animate-drifter-walk {
+  animation: drifter-walk 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-drifter-sway {
+  animation: drifter-sway 3.6s ease-in-out infinite;
+}
+
+.animate-drifter-stride {
+  animation: drifter-stride 1.5s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-drifter-celebrate {
+  animation: drifter-celebrate 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.animate-bubble-pop {
+  animation: bubble-pop 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.btn-tactile {
+  transition: transform 140ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 140ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.btn-tactile:hover {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0px #2A2220;
+}
+
+.btn-tactile:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0px 0px 0px #2A2220;
+}
+
+.chip-tactile {
+  transition: transform 160ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 160ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 160ms ease;
+}
+
+.chip-tactile:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0px #2A2220;
+}
+
+.card-lift {
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1),
+    box-shadow 200ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 180ms ease;
+}
+
+.card-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 6px 6px 0px #2A2220;
+}
+
+@keyframes crystal-float-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes crystal-float-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(3px, -5px, 0);
+  }
+}
+
+@keyframes crystal-glimmer {
+  0%, 100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.crystal-ambient-a {
+  animation: crystal-float-a 14s ease-in-out infinite;
+}
+
+.crystal-ambient-b {
+  animation: crystal-float-b 18s ease-in-out infinite;
+}
+
+.crystal-ambient-glimmer {
+  animation: crystal-glimmer 11s ease-in-out infinite;
+}
+
+.crystal-interactive {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.crystal-facet-glint {
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    fill 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-drifter-idle,
+  .animate-drifter-walk,
+  .animate-drifter-sway,
+  .animate-drifter-stride,
+  .animate-drifter-celebrate,
+  .animate-bubble-pop,
+  .crystal-ambient-a,
+  .crystal-ambient-b,
+  .crystal-ambient-glimmer {
+    animation: none !important;
+  }
+}

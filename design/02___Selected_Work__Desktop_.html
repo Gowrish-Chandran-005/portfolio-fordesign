@@ -1,0 +1,335 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selected Work — Gowrish Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b93dc2c3fcb41021===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#772432',
+        'on-primary': '#F7F5F0',
+        'primary-container': '#F3DCC0',
+        'on-primary-container': '#2A2220',
+        'secondary': '#C6A46A',
+        'on-secondary': '#2A2220',
+        'ink': '#2A2220',
+        'surface': '#F7F5F0',
+        'on-surface': '#202020',
+        'on-surface-variant': '#5F5852',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#202020',
+        'blob-peach': '#F3DCC0',
+        'blob-rose': '#EBCFC8',
+        'blob-sand': '#E8DCC4',
+        'warm-grey': '#A9A29A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'accent': ['"Instrument Serif"', 'sans-serif'],
+        'caption': ['"Instrument Serif"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '88px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['72px', { lineHeight: '66px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['26px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'accent-serif': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'caption': ['16px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '1.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'card-lift': '200ms',
+        'marquee-scroll': '24000ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'card-lift': '0ms',
+        'marquee-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'marquee-scroll': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .shadow-hard { box-shadow: 5px 5px 0px #2A2220; }
+    .shadow-hard-sm { box-shadow: 3px 3px 0px #2A2220; }
+    .shadow-hard-lg { box-shadow: 9px 9px 0px #2A2220; }
+    .shadow-nav { box-shadow: 0 8px 24px rgba(42, 34, 32, 0.08); }
+    .paper-dots {
+      background-image: radial-gradient(rgba(169, 162, 154, 0.35) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .ghost-outline {
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(169, 162, 154, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen overflow-x-hidden">
+
+  <!-- GLOBAL FLOATING NAV -->
+  <header class="sticky top-lg z-40 px-3xl">
+    <nav aria-label="Primary" class="max-w-7xl mx-auto bg-surface-card border-2 border-ink rounded-full px-xl py-sm shadow-nav flex items-center justify-between gap-lg">
+      <a href="#top" class="inline-flex items-center font-display text-display-md-mobile text-ink tracking-tight">
+        <span>G</span>
+        <span class="relative inline-flex items-center justify-center">
+          <span>O</span>
+          <svg class="w-3 h-3 text-secondary absolute" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path>
+          </svg>
+        </span>
+        <span>WRISH</span>
+      </a>
+
+      <ul class="flex items-center gap-xl">
+        <li><a href="#home" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors"><span data-design-text-token="label-lg">Home</span></a></li>
+        <li>
+          <a href="#work" class="relative font-label text-label-lg uppercase text-primary pb-xs">
+            <span data-design-text-token="label-lg">Work</span>
+            <svg class="absolute left-0 -bottom-xs w-full h-2 text-primary" viewBox="0 0 60 8" fill="none" aria-hidden="true">
+              <path d="M2 5.5C18 2.5 42 2.5 58 5.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+          </a>
+        </li>
+        <li><a href="#about" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors"><span data-design-text-token="label-lg">About</span></a></li>
+        <li><a href="#contact" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors"><span data-design-text-token="label-lg">Contact</span></a></li>
+      </ul>
+
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary border-2 border-ink rounded px-lg py-sm shadow-hard uppercase font-label text-label-lg transition-transform duration-button-press hover:translate-x-xs hover:translate-y-xs">
+        <span data-design-text-token="label-lg">Let&#39;s Talk</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-3xl pt-2xl pb-3xl">
+    <!-- HEADER WITH GHOST "WORK" & COWBOY POINTING AT LEFT -->
+    <section class="relative mb-2xl grid grid-cols-12 gap-xl items-end">
+      <div class="col-span-4 flex items-end gap-md">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrADxguywid0b8DVs-s6QedDSzWU2snbyvGfVedbWdLlbWC7pkEzk8Ub185xOn-nR93SqWYbJJixZH1H4i7OFD_wgaekT-zBoUB45kJbPgE4NN_tPp6Qlvqc-i1jvSqKQuj6yI8d7BvxKBdtS5G9OiB8h_BTZzY9FtpCG-qpwO4Aotqz72mrC2Nmmh6HOlKH1lqgctWBh1TnOmWfXCnjiU7J33gw3zNv3sEciKGEVVjy3DtgLFLGbm_ifQk" alt="The Drifter pointing toward the work grid" class="w-44 h-56 object-contain mix-blend-multiply" data-stitch-original-src="5d843719731d8c15===../../images/drifter_pointing.jpg">
+        <div class="bg-surface-card border-2 border-ink rounded-full px-md py-sm shadow-hard-sm mb-2xl -ml-lg">
+          <p class="font-accent italic text-accent-serif text-ink" data-design-text-token="accent-serif">&#34;Take a look around.&#34;</p>
+        </div>
+      </div>
+
+      <div class="col-span-8">
+        <span class="font-display text-display-xl uppercase ghost-outline select-none pointer-events-none block leading-none" aria-hidden="true">WORK</span>
+        <h1 class="font-display text-display-xl text-on-surface uppercase -mt-xl" data-design-text-token="display-xl">
+          Selected <span class="text-primary">Work</span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- FILTER CHIPS -->
+    <section aria-label="Project categories" class="mb-2xl flex flex-wrap items-center gap-md">
+      <button type="button" aria-pressed="true" class="inline-flex items-center px-md py-sm bg-primary text-on-primary border-2 border-ink rounded-full shadow-hard-sm font-label text-label-sm uppercase">
+        <span data-design-text-token="label-sm">All</span>
+      </button>
+      <button type="button" aria-pressed="false" class="inline-flex items-center px-md py-sm bg-surface-card text-ink border-2 border-ink rounded-full font-label text-label-sm uppercase hover:bg-primary-container">
+        <span data-design-text-token="label-sm">Poster Design</span>
+      </button>
+      <button type="button" aria-pressed="false" class="inline-flex items-center px-md py-sm bg-surface-card text-ink border-2 border-ink rounded-full font-label text-label-sm uppercase hover:bg-primary-container">
+        <span data-design-text-token="label-sm">Visual Communication</span>
+      </button>
+      <button type="button" aria-pressed="false" class="inline-flex items-center px-md py-sm bg-surface-card text-ink border-2 border-ink rounded-full font-label text-label-sm uppercase hover:bg-primary-container">
+        <span data-design-text-token="label-sm">Social Media</span>
+      </button>
+      <button type="button" aria-pressed="false" class="inline-flex items-center px-md py-sm bg-surface-card text-ink border-2 border-ink rounded-full font-label text-label-sm uppercase hover:bg-primary-container">
+        <span data-design-text-token="label-sm">Experimental Graphics</span>
+      </button>
+      <button type="button" aria-pressed="false" class="inline-flex items-center px-md py-sm bg-surface-card text-ink border-2 border-ink rounded-full font-label text-label-sm uppercase hover:bg-primary-container">
+        <span data-design-text-token="label-sm">Vector Illustration</span>
+      </button>
+      <button type="button" aria-pressed="false" class="inline-flex items-center px-md py-sm bg-surface-card text-ink border-2 border-ink rounded-full font-label text-label-sm uppercase hover:bg-primary-container">
+        <span data-design-text-token="label-sm">UI Design</span>
+      </button>
+    </section>
+
+    <!-- ASYMMETRIC MASONRY GRID -->
+    <section class="grid grid-cols-12 gap-xl items-start mb-3xl">
+      <!-- Hero-size project (2-column / 8 cols of 12) -->
+      <div class="col-span-8 relative">
+        <div class="absolute inset-0 translate-x-md translate-y-md bg-blob-sand border-2 border-ink rounded-card" aria-hidden="true"></div>
+        <article class="relative bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-md">
+          <div class="overflow-hidden rounded-md border-2 border-ink bg-blob-sand">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBETaKZ__FMzKBY6kOzpnZzZ8-WJIwXxMb0X6_y1-gJ-uDeQ8XEMENg682icP4PKMll-06hz4p23otwew98Uwy8mRuP9HnZbPqeVLKkBlBDZqE-JXt2qr8N3kh-MaCwSkDj59UgzviMLkiaWSWbWqcPfq_t7z9OLISgysYAlu0BKg4z_VXDwMsou2ctJcUQJFDh4GgoXs0vAwntkTa3RfuPdVnqaT8hPWSPzkB8UyujncHXzNb5-4M74fQoJw" alt="Kino Film Festival" class="w-full h-80 object-cover" data-stitch-original-src="1193301a38eaeb87===../../images/work_kino_festival.jpg">
+          </div>
+          <div class="flex items-baseline justify-between gap-sm">
+            <h2 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">Kino Film Festival — Complete Visual System</h2>
+            <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">2025</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Visual Communication</span>
+            <span class="font-label text-label-sm uppercase text-ink" data-design-text-token="label-sm">View Case →</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Tall Portrait Poster (4 cols) -->
+      <div class="col-span-4 relative">
+        <div class="absolute inset-0 translate-x-md translate-y-md bg-blob-rose border-2 border-ink rounded-card" aria-hidden="true"></div>
+        <article class="relative bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-md">
+          <div class="overflow-hidden rounded-md border-2 border-ink bg-blob-peach">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfqg4kJKRgcWUVaj3SSI6phtUUN56gZfYywXoGPhMpr6xOgXuWhjuq6cTtmEmvEuzxySIqov2HMW4MoOeVJ4FCU76jU6r-7ChtdwmE06kNiHdt9DK4wbYelVQ3vX0B-CcXgxBVEAuoeEYQaenQPmYLFDMlRVu9riMAh5lBHgcrIJaV2CBgmrlDm_i6krUuxi8HM2_pV7ieWFIx9vZtUMoUKzCbWYaqdYrIq7becj5lx6CgZtCzW_1kMpvmJ4kg" alt="Solstice 26 Poster" class="w-full h-96 object-cover" data-stitch-original-src="b8105f5aebae513f===../../images/work_solstice_poster.jpg">
+          </div>
+          <div class="flex items-baseline justify-between gap-sm">
+            <h2 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">Solstice 26</h2>
+            <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">2026</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Poster Design</span>
+            <span class="font-label text-label-sm uppercase text-ink" data-design-text-token="label-sm">View Case →</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- Square Social Posts (4 cols) -->
+      <div class="col-span-4 relative">
+        <div class="absolute inset-0 translate-x-md translate-y-md bg-blob-peach border-2 border-ink rounded-card" aria-hidden="true"></div>
+        <article class="relative bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-md">
+          <div class="overflow-hidden rounded-md border-2 border-ink bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDDd0Fv5pXJnAPk5-lyfd7FTkLB7la-G2zliR_ZmkZXj66LgB-Kqq0Z161ZJm9IA4JpYcPs-ddeic-oUquw1EGGDD4rpDfG0v4VhDQkDSXcFrwlfECja_FC8JsFaRWs_NrowW889HAeY-GnrREmbIuvwM6cmyy868bbEhGu8gFCRa3JqwYmt4pAQ_jLlYVe-P_xD5cZEV4Wg27rqSp_V8PxnNoWfqfEcxbSPjb8iDDwVkl2OtoL6TwlG0MhaTj7" alt="Botanica Social Series" class="w-full h-72 object-cover" data-stitch-original-src="9c94a16677e396e2===../../images/work_botanica_social.jpg">
+          </div>
+          <div class="flex items-baseline justify-between gap-sm">
+            <h2 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">Botanica Social Suite</h2>
+            <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">2025</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Social Media</span>
+            <span class="font-label text-label-sm uppercase text-ink" data-design-text-token="label-sm">View Case →</span>
+          </div>
+        </article>
+      </div>
+
+      <!-- HOVER STATE DESIGN FRAME (Second Frame Spec) -->
+      <div class="col-span-4 relative">
+        <div class="mb-lg flex flex-col items-start">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Hover State Spec</span>
+          <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">Lifted + Peeking Drifter</span>
+        </div>
+        <div class="relative -translate-y-sm">
+          <!-- Peeking Cowboy Head + "Nice one." bubble -->
+          <div class="absolute -top-lg -right-md z-30 flex items-center gap-xs">
+            <div class="bg-surface-card border-2 border-ink rounded-full px-sm py-xs shadow-hard-sm">
+              <span class="font-caption italic text-caption text-ink" data-design-text-token="caption">&#34;Nice one.&#34;</span>
+            </div>
+            <div class="w-12 h-12 rounded-full border-2 border-ink bg-blob-peach overflow-hidden shadow-hard-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrADxguywid0b8DVs-s6QedDSzWU2snbyvGfVedbWdLlbWC7pkEzk8Ub185xOn-nR93SqWYbJJixZH1H4i7OFD_wgaekT-zBoUB45kJbPgE4NN_tPp6Qlvqc-i1jvSqKQuj6yI8d7BvxKBdtS5G9OiB8h_BTZzY9FtpCG-qpwO4Aotqz72mrC2Nmmh6HOlKH1lqgctWBh1TnOmWfXCnjiU7J33gw3zNv3sEciKGEVVjy3DtgLFLGbm_ifQk" alt="Peeking Drifter with magnifying glass" class="w-full h-full object-cover object-top" data-stitch-original-src="5d843719731d8c15===../../images/drifter_pointing.jpg">
+            </div>
+          </div>
+
+          <article class="relative bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-md shadow-hard-lg">
+            <div class="relative overflow-hidden rounded-md border-2 border-ink bg-blob-peach">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCh5_t9ibPDdhP3V_f1V4njHulQ02OD-6o-kt910iRrjyI54EbMNx6jsFKEBzveBDC5Ft5Y2Z4Iqz96OJqKHP0FzEK4-W-ITollP5ihhOl1eSdygGyKGyiNo24QelIZU32YyNsUN0hn4B6eiK3m-qkGKAvum7siUImwCX8GKWgBxLTJgl-glHL-nPDlwKbnQae9U00fLmXSRAMR5GUgrGYHJRs9fbYx7BXMVu7A47sBBYIvELrfmCd0M9yg0A" alt="Chroma Theory" class="w-full h-72 object-cover" data-stitch-original-src="23d26e7d889fae5b===../../images/work_chroma_theory.jpg">
+              <span class="absolute bottom-md right-md bg-primary text-on-primary border-2 border-ink rounded px-md py-xs shadow-hard-sm font-label text-label-sm uppercase" data-design-text-token="label-sm">
+                View Case →
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-sm">
+              <h2 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">Chroma Theory</h2>
+              <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">2026</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Experimental Graphics</span>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Wide Banner (4 cols) -->
+      <div class="col-span-4 relative">
+        <div class="absolute inset-0 translate-x-md translate-y-md bg-blob-sand border-2 border-ink rounded-card" aria-hidden="true"></div>
+        <article class="relative bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-md">
+          <div class="overflow-hidden rounded-md border-2 border-ink bg-surface">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrByE2LHC0QiJK4W6u7lTYXm4QSJ2ifXZ5YN_JdNKLEORgdqQM23lZ8Sw6dhOjdNP7gUEWsXAvgy_xHu7UgNKatJFCLpzz5Up-aZ56In7xqW7iZBdkq-3HoZmLCbeZAyo_UDyMvtaDt9qyLVbubEWcxQ3Ah12-tS4th9KevLF5SZGYfoENalzMW_0MFj-iaF-OPILijl-kh1ui6Mu7rNQN7-clqBL-MZQQoj_KaD1BTnYAq3zGtZqeNars8_" alt="Desert Zines Editorial" class="w-full h-72 object-cover" data-stitch-original-src="a933ccd980a09791===../../images/work_desert_zines.jpg">
+          </div>
+          <div class="flex items-baseline justify-between gap-sm">
+            <h2 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">Meridian Editorial Zine</h2>
+            <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">2025</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Editorial</span>
+            <span class="font-label text-label-sm uppercase text-ink" data-design-text-token="label-sm">View Case →</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MARQUEE DIVIDER -->
+    <div class="relative py-md overflow-hidden -mx-3xl my-lg">
+      <div class="bg-secondary border-y-2 border-ink py-sm -rotate-3 scale-105 flex items-center justify-center whitespace-nowrap">
+        <p class="font-display text-display-md-mobile text-on-secondary uppercase tracking-wide" data-design-text-token="display-md-mobile">
+          GOWRISH ✦ POSTERS ✦ TYPE ✦ IDENTITY ✦ ILLUSTRATION ✦ GOWRISH ✦ POSTERS ✦ TYPE ✦ IDENTITY ✦ ILLUSTRATION ✦
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="border-t-2 border-ink bg-surface-card">
+    <div class="max-w-7xl mx-auto px-3xl py-xl flex flex-wrap items-center justify-between gap-lg">
+      <div class="flex items-center gap-lg">
+        <span class="font-display text-display-md-mobile text-ink" data-design-text-token="display-md-mobile">GOWRISH</span>
+        <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">© 2026 Gowrish</span>
+      </div>
+      <nav aria-label="Footer" class="flex items-center gap-lg">
+        <a href="#home" class="font-label text-label-sm uppercase text-on-surface hover:text-primary" data-design-text-token="label-sm">Home</a>
+        <a href="#work" class="font-label text-label-sm uppercase text-on-surface hover:text-primary" data-design-text-token="label-sm">Work</a>
+        <a href="#about" class="font-label text-label-sm uppercase text-on-surface hover:text-primary" data-design-text-token="label-sm">About</a>
+        <a href="#contact" class="font-label text-label-sm uppercase text-on-surface hover:text-primary" data-design-text-token="label-sm">Contact</a>
+      </nav>
+      <div class="flex items-center gap-md">
+        <a href="#instagram" aria-label="Instagram" class="inline-flex items-center justify-center w-10 h-10 bg-surface border-2 border-ink rounded-full text-ink"><span class="material-symbols-outlined">photo_camera</span></a>
+        <a href="#linkedin" aria-label="LinkedIn" class="inline-flex items-center justify-center w-10 h-10 bg-surface border-2 border-ink rounded-full text-ink"><span class="material-symbols-outlined">work</span></a>
+        <a href="#email" aria-label="Email" class="inline-flex items-center justify-center w-10 h-10 bg-surface border-2 border-ink rounded-full text-ink"><span class="material-symbols-outlined">mail</span></a>
+        <div class="inline-flex items-center gap-xs bg-blob-peach border-2 border-ink rounded-full px-sm py-xs">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrADxguywid0b8DVs-s6QedDSzWU2snbyvGfVedbWdLlbWC7pkEzk8Ub185xOn-nR93SqWYbJJixZH1H4i7OFD_wgaekT-zBoUB45kJbPgE4NN_tPp6Qlvqc-i1jvSqKQuj6yI8d7BvxKBdtS5G9OiB8h_BTZzY9FtpCG-qpwO4Aotqz72mrC2Nmmh6HOlKH1lqgctWBh1TnOmWfXCnjiU7J33gw3zNv3sEciKGEVVjy3DtgLFLGbm_ifQk" alt="Small Drifter sticker" class="w-7 h-7 rounded-full object-cover object-top border border-ink" data-stitch-original-src="5d843719731d8c15===../../images/drifter_pointing.jpg">
+          <span class="font-caption italic text-caption text-ink" data-design-text-token="caption">See ya!</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gowrish — Graphic &amp; Visual Designer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b93dc2c3fcb41021===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#772432',
+        'on-primary': '#F7F5F0',
+        'primary-container': '#F3DCC0',
+        'on-primary-container': '#2A2220',
+        'secondary': '#C6A46A',
+        'on-secondary': '#2A2220',
+        'ink': '#2A2220',
+        'surface': '#F7F5F0',
+        'on-surface': '#202020',
+        'on-surface-variant': '#5F5852',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#202020',
+        'blob-peach': '#F3DCC0',
+        'blob-rose': '#EBCFC8',
+        'blob-sand': '#E8DCC4',
+        'warm-grey': '#A9A29A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'accent': ['"Instrument Serif"', 'sans-serif'],
+        'caption': ['"Instrument Serif"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '88px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['72px', { lineHeight: '66px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['26px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'accent-serif': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'caption': ['16px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '1.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'card-lift': '200ms',
+        'marquee-scroll': '24000ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'card-lift': '0ms',
+        'marquee-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'marquee-scroll': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .shadow-hard { box-shadow: 5px 5px 0px #2A2220; }
+    .shadow-hard-sm { box-shadow: 3px 3px 0px #2A2220; }
+    .shadow-nav { box-shadow: 0 8px 24px rgba(42, 34, 32, 0.08); }
+    .paper-dots {
+      background-image: radial-gradient(rgba(169, 162, 154, 0.35) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+    .ghost-outline {
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(169, 162, 154, 0.25);
+    }
+    .blob-shape-1 { border-radius: 56% 44% 62% 38% / 44% 58% 42% 56%; }
+    .blob-shape-2 { border-radius: 42% 58% 46% 54% / 58% 42% 56% 44%; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen overflow-x-hidden">
+
+  <!-- GLOBAL FLOATING NAV -->
+  <header class="sticky top-lg z-40 px-3xl">
+    <nav aria-label="Primary" class="max-w-7xl mx-auto bg-surface-card border-2 border-ink rounded-full px-xl py-sm shadow-nav flex items-center justify-between gap-lg">
+      <a href="#top" class="inline-flex items-center font-display text-display-md-mobile text-ink tracking-tight">
+        <span>G</span>
+        <span class="relative inline-flex items-center justify-center">
+          <span>O</span>
+          <svg class="w-3 h-3 text-secondary absolute" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path>
+          </svg>
+        </span>
+        <span>WRISH</span>
+      </a>
+
+      <ul class="flex items-center gap-xl">
+        <li>
+          <a href="#home" class="relative font-label text-label-lg uppercase text-primary pb-xs">
+            <span data-design-text-token="label-lg">Home</span>
+            <svg class="absolute left-0 -bottom-xs w-full h-2 text-primary" viewBox="0 0 60 8" fill="none" aria-hidden="true">
+              <path d="M2 5.5C18 2.5 42 2.5 58 5.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+          </a>
+        </li>
+        <li><a href="#work" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors"><span data-design-text-token="label-lg">Work</span></a></li>
+        <li><a href="#about" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors"><span data-design-text-token="label-lg">About</span></a></li>
+        <li><a href="#contact" class="font-label text-label-lg uppercase text-on-surface hover:text-primary transition-colors"><span data-design-text-token="label-lg">Contact</span></a></li>
+      </ul>
+
+      <button data-component-id="button-nav" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary border-2 border-ink rounded px-lg py-sm shadow-hard uppercase font-label text-label-lg transition-transform duration-button-press ease-button-press hover:translate-x-xs hover:translate-y-xs">
+        <span data-design-text-token="label-lg">Let&#39;s Talk</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="relative max-w-7xl mx-auto px-3xl pt-3xl pb-3xl">
+      <!-- Subtle background rose blob -->
+      <div class="absolute -left-2xl top-2xl w-80 h-80 bg-blob-rose opacity-60 blob-shape-2 -z-10" aria-hidden="true"></div>
+
+      <div class="grid grid-cols-12 gap-xl items-center">
+        <!-- Left Column: Display Headline & CTAs -->
+        <div class="col-span-7 flex flex-col gap-xl">
+          <div class="relative">
+            <!-- Hand-drawn sparkle doodle -->
+            <svg class="w-8 h-8 text-ink mb-sm" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <path d="M16 2L18.5 13.5L30 16L18.5 18.5L16 30L13.5 18.5L2 16L13.5 13.5L16 2Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path>
+            </svg>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl text-on-surface uppercase text-balance">
+              Designing ideas into <span class="text-primary">visual experiences.</span>
+            </h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-lg pt-sm">
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary border-2 border-ink rounded px-xl py-md shadow-hard uppercase font-label text-label-lg transition-transform duration-button-press ease-button-press hover:translate-x-xs hover:translate-y-xs">
+              <span data-design-text-token="label-lg">Explore Selected Work</span>
+            </button>
+
+            <a href="#about" class="inline-flex items-center gap-xs font-label text-label-lg uppercase text-ink underline decoration-2 underline-offset-4 hover:text-primary">
+              <span data-design-text-token="label-lg">About me</span>
+            </a>
+
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Scroll to selected work" class="inline-flex items-center justify-center w-12 h-12 bg-surface-card text-ink border-2 border-ink rounded-full shadow-hard-sm transition-transform duration-button-press hover:translate-y-xs">
+              <span class="material-symbols-outlined">arrow_downward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Rotated Intro Block + Peach Blob + The Drifter Leaning on Signboard -->
+        <div class="col-span-5 relative flex flex-col items-end">
+          <!-- Slightly rotated supporting text block -->
+          <div class="bg-surface-card border-2 border-ink rounded-md p-md max-w-xs -rotate-2 shadow-hard-sm mb-lg z-20">
+            <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+              Graphic designer exploring visual identities, experimental posters, typography and digital experiences.
+            </p>
+          </div>
+
+          <!-- Large Peach Organic Blob with The Drifter -->
+          <div class="relative w-full flex justify-center">
+            <div class="relative bg-blob-peach border-2 border-ink blob-shape-1 p-lg w-full max-w-md flex flex-col items-center">
+              <!-- Speech Bubble -->
+              <div class="self-start -ml-md -mt-md bg-surface-card border-2 border-ink rounded-full px-md py-sm shadow-hard-sm z-20">
+                <p class="font-accent italic text-accent-serif text-ink" data-design-text-token="accent-serif">&#34;Well, look who&#39;s here.&#34;</p>
+              </div>
+
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBIcj-cYj6comJrfpABjXAXR70b5liUwf3DzDBz48vs9RD2I3CNRhUCO61esNV8zUsSXA42yxHoD6z7eOS0HZkHopfE7eZrMKy_8kulay7NwxRNpV4VN17atvcSoxP6yFk3bzQRefOhBYojdbTLnUnXvfj78kN-57_t6HUpUYNq96iFYyW8dCC77c3auTzg8Gg285cGaqrAj3XAgv7w5zgVsg0Xs7qWLmSeGaBRM17qZez0taO4ltEVPlYN" alt="The Drifter cowboy mascot leaning on a wooden signboard reading PORTFOLIO &#39;26" class="w-72 h-96 object-contain mix-blend-multiply -mt-sm" data-stitch-original-src="78abc231df43aaf7===../../images/drifter_signboard.jpg">
+
+              <!-- Hand-drawn squiggle arrow pointing toward CTA -->
+              <svg class="w-24 h-12 text-ink -ml-2xl -mt-md" viewBox="0 0 100 48" fill="none" aria-hidden="true">
+                <path d="M92 8C72 6 62 28 42 24C28 21 20 34 8 38" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+                <path d="M16 30L6 39L18 44" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TILTED GOLD MARQUEE RIBBON (-3 deg) -->
+    <div class="relative py-md overflow-hidden -mx-lg my-lg">
+      <div class="bg-secondary border-y-2 border-ink py-sm -rotate-3 scale-105 flex items-center justify-center whitespace-nowrap">
+        <p class="font-display text-display-md-mobile text-on-secondary uppercase tracking-wide" data-design-text-token="display-md-mobile">
+          GOWRISH ✦ POSTERS ✦ TYPE ✦ IDENTITY ✦ ILLUSTRATION ✦ GOWRISH ✦ POSTERS ✦ TYPE ✦ IDENTITY ✦ ILLUSTRATION ✦
+        </p>
+      </div>
+    </div>
+
+    <!-- FEATURED WORK SECTION -->
+    <section id="work" class="relative max-w-7xl mx-auto px-3xl py-section">
+      <!-- Giant Outlined Ghost Heading -->
+      <div class="relative mb-2xl">
+        <span class="font-display text-display-xl uppercase ghost-outline select-none pointer-events-none block leading-none" aria-hidden="true">SELECTED</span>
+        <div class="-mt-xl flex items-end justify-between gap-lg">
+          <h2 class="font-display text-display-lg text-on-surface uppercase" data-design-text-token="display-lg">
+            Featured <span class="text-primary">Work</span>
+          </h2>
+          <a href="#all-work" class="font-label text-label-lg uppercase text-ink underline decoration-2 underline-offset-4 hover:text-primary" data-design-text-token="label-lg">
+            View all 12 projects →
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 Large Stacked-Paper Project Cards (Mixed Aspect Ratios) -->
+      <div class="grid grid-cols-12 gap-xl items-start">
+        <!-- Card 1: Tall Poster -->
+        <div class="col-span-4 relative">
+          <div class="absolute inset-0 translate-x-md translate-y-md bg-blob-rose border-2 border-ink rounded-card" aria-hidden="true"></div>
+          <div class="absolute inset-0 translate-x-sm translate-y-sm bg-blob-peach border-2 border-ink rounded-card" aria-hidden="true"></div>
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-md">
+            <div class="overflow-hidden rounded-md border-2 border-ink bg-blob-sand">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfqg4kJKRgcWUVaj3SSI6phtUUN56gZfYywXoGPhMpr6xOgXuWhjuq6cTtmEmvEuzxySIqov2HMW4MoOeVJ4FCU76jU6r-7ChtdwmE06kNiHdt9DK4wbYelVQ3vX0B-CcXgxBVEAuoeEYQaenQPmYLFDMlRVu9riMAh5lBHgcrIJaV2CBgmrlDm_i6krUuxi8HM2_pV7ieWFIx9vZtUMoUKzCbWYaqdYrIq7becj5lx6CgZtCzW_1kMpvmJ4kg" alt="Solstice 26 experimental typography poster" class="w-full h-96 object-cover" data-stitch-original-src="b8105f5aebae513f===../../images/work_solstice_poster.jpg">
+            </div>
+            <header class="flex items-baseline justify-between gap-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">Solstice 26 Exhibition</h3>
+              <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">2026</span>
+            </header>
+            <footer class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Poster Design</span>
+              <span class="font-label text-label-sm uppercase text-ink" data-design-text-token="label-sm">View Case →</span>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Card 2: Wide Landscape Identity -->
+        <div class="col-span-5 relative mt-xl">
+          <div class="absolute inset-0 translate-x-md translate-y-md bg-blob-sand border-2 border-ink rounded-card" aria-hidden="true"></div>
+          <div class="absolute inset-0 translate-x-sm translate-y-sm bg-blob-peach border-2 border-ink rounded-card" aria-hidden="true"></div>
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-md">
+            <div class="overflow-hidden rounded-md border-2 border-ink bg-blob-sand">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBETaKZ__FMzKBY6kOzpnZzZ8-WJIwXxMb0X6_y1-gJ-uDeQ8XEMENg682icP4PKMll-06hz4p23otwew98Uwy8mRuP9HnZbPqeVLKkBlBDZqE-JXt2qr8N3kh-MaCwSkDj59UgzviMLkiaWSWbWqcPfq_t7z9OLISgysYAlu0BKg4z_VXDwMsou2ctJcUQJFDh4GgoXs0vAwntkTa3RfuPdVnqaT8hPWSPzkB8UyujncHXzNb5-4M74fQoJw" alt="Kino Film Festival poster and identity" class="w-full h-72 object-cover" data-stitch-original-src="1193301a38eaeb87===../../images/work_kino_festival.jpg">
+            </div>
+            <header class="flex items-baseline justify-between gap-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">Kino Film Festival</h3>
+              <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">2025</span>
+            </header>
+            <footer class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Visual Identity</span>
+              <span class="font-label text-label-sm uppercase text-ink" data-design-text-token="label-sm">View Case →</span>
+            </footer>
+          </article>
+        </div>
+
+        <!-- Card 3: Square Print & Colour Theory -->
+        <div class="col-span-3 relative">
+          <div class="absolute inset-0 translate-x-md translate-y-md bg-blob-peach border-2 border-ink rounded-card" aria-hidden="true"></div>
+          <div class="absolute inset-0 translate-x-sm translate-y-sm bg-blob-rose border-2 border-ink rounded-card" aria-hidden="true"></div>
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="relative bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-md">
+            <div class="overflow-hidden rounded-md border-2 border-ink bg-blob-peach">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCh5_t9ibPDdhP3V_f1V4njHulQ02OD-6o-kt910iRrjyI54EbMNx6jsFKEBzveBDC5Ft5Y2Z4Iqz96OJqKHP0FzEK4-W-ITollP5ihhOl1eSdygGyKGyiNo24QelIZU32YyNsUN0hn4B6eiK3m-qkGKAvum7siUImwCX8GKWgBxLTJgl-glHL-nPDlwKbnQae9U00fLmXSRAMR5GUgrGYHJRs9fbYx7BXMVu7A47sBBYIvELrfmCd0M9yg0A" alt="Chroma Theory risograph colour study" class="w-full h-64 object-cover" data-stitch-original-src="23d26e7d889fae5b===../../images/work_chroma_theory.jpg">
+            </div>
+            <header class="flex items-baseline justify-between gap-sm">
+              <h3 class="font-headline text-headline-sm text-on-surface-card" data-design-text-token="headline-sm">Chroma Theory</h3>
+              <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">2026</span>
+            </header>
+            <footer class="flex items-center justify-between">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Colour &amp; Print</span>
+              <span class="font-label text-label-sm uppercase text-ink" data-design-text-token="label-sm">View Case →</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+
+      <!-- SKILLS & TOOLS STRIP -->
+      <div class="mt-3xl pt-xl border-t-2 border-ink flex flex-wrap items-center justify-between gap-md">
+        <span class="font-label text-label-lg uppercase text-on-surface-variant" data-design-text-token="label-lg">Tools &amp; Craft</span>
+        <div class="flex flex-wrap items-center gap-sm">
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-sm px-md py-sm bg-surface-card text-ink border-2 border-ink rounded-full font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">draw</span>
+            <span data-design-text-token="label-sm">Illustrator</span>
+          </span>
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-sm px-md py-sm bg-surface-card text-ink border-2 border-ink rounded-full font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">layers</span>
+            <span data-design-text-token="label-sm">Photoshop</span>
+          </span>
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-sm px-md py-sm bg-surface-card text-ink border-2 border-ink rounded-full font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-sm">Figma</span>
+          </span>
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-sm px-md py-sm bg-surface-card text-ink border-2 border-ink rounded-full font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">brush</span>
+            <span data-design-text-token="label-sm">Procreate</span>
+          </span>
+          <span data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" class="inline-flex items-center gap-sm px-md py-sm bg-surface-card text-ink border-2 border-ink rounded-full font-label text-label-sm uppercase">
+            <span class="material-symbols-outlined text-primary" aria-hidden="true">text_fields</span>
+            <span data-design-text-token="label-sm">Typography</span>
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA BAND -->
+    <section class="max-w-7xl mx-auto px-3xl pb-3xl">
+      <div class="relative bg-blob-sand border-2 border-ink rounded-card p-2xl grid grid-cols-12 gap-xl items-center">
+        <div class="col-span-7 flex flex-col gap-md">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Available for commissions &amp; collaborations</span>
+          <h2 class="font-display text-display-lg text-on-surface uppercase" data-design-text-token="display-lg">
+            Got something <span class="text-primary">in mind?</span>
+          </h2>
+          <p class="font-body text-body-lg text-on-surface max-w-prose" data-design-text-token="body-lg">
+            From bold exhibition posters to complete brand identities, let&#39;s build something tactile and unforgettable.
+          </p>
+          <div class="pt-sm">
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-sm bg-primary text-on-primary border-2 border-ink rounded px-xl py-md shadow-hard uppercase font-label text-label-lg transition-transform duration-button-press hover:translate-x-xs hover:translate-y-xs">
+              <span data-design-text-token="label-lg">Start a Project</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+        <div class="col-span-5 flex justify-end">
+          <div class="bg-surface border-2 border-ink rounded-card p-md shadow-hard-sm">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7mpJGGSkgKV5mRgA4FFuOFYzvb6FJLoxrLq19ACNsuWDW6IxkzMPrqbun44d6wRq2WQAzo-_q29HkfeUavtxiC0EflhSKiD5hYwKnNaghb9_itGyjqJXyyrSNJJgYCaZcJGQ60uuSW5-BMpGkVnjE1RykFwv92Aro76aLSnIU1SXy2OL7fwEhlOrHeqoGF4BZIfG8CqvMPb_KdjOgnaJGnl7vCd-kexEqX5pOAoWFAFWObbxxeQ" alt="The Drifter sitting on a wooden crate" class="w-56 h-56 object-contain mix-blend-multiply" data-stitch-original-src="767caacd4fd9e9fd===../../images/drifter_crate.jpg">
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="border-t-2 border-ink bg-surface-card">
+    <div class="max-w-7xl mx-auto px-3xl py-xl flex flex-wrap items-center justify-between gap-lg">
+      <div class="flex items-center gap-lg">
+        <span class="font-display text-display-md-mobile text-ink" data-design-text-token="display-md-mobile">GOWRISH</span>
+        <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">© 2026 Gowrish</span>
+      </div>
+
+      <nav aria-label="Footer" class="flex items-center gap-lg">
+        <a href="#home" class="font-label text-label-sm uppercase text-on-surface hover:text-primary" data-design-text-token="label-sm">Home</a>
+        <a href="#work" class="font-label text-label-sm uppercase text-on-surface hover:text-primary" data-design-text-token="label-sm">Work</a>
+        <a href="#about" class="font-label text-label-sm uppercase text-on-surface hover:text-primary" data-design-text-token="label-sm">About</a>
+        <a href="#contact" class="font-label text-label-sm uppercase text-on-surface hover:text-primary" data-design-text-token="label-sm">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-md">
+        <a href="#instagram" aria-label="Instagram" class="inline-flex items-center justify-center w-10 h-10 bg-surface border-2 border-ink rounded-full text-ink hover:bg-blob-peach">
+          <span class="material-symbols-outlined">photo_camera</span>
+        </a>
+        <a href="#linkedin" aria-label="LinkedIn" class="inline-flex items-center justify-center w-10 h-10 bg-surface border-2 border-ink rounded-full text-ink hover:bg-blob-peach">
+          <span class="material-symbols-outlined">work</span>
+        </a>
+        <a href="#email" aria-label="Email" class="inline-flex items-center justify-center w-10 h-10 bg-surface border-2 border-ink rounded-full text-ink hover:bg-blob-peach">
+          <span class="material-symbols-outlined">mail</span>
+        </a>
+        <!-- Small waving cowboy sticker -->
+        <div class="inline-flex items-center gap-xs bg-blob-peach border-2 border-ink rounded-full px-sm py-xs" title="The Drifter says howdy">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrADxguywid0b8DVs-s6QedDSzWU2snbyvGfVedbWdLlbWC7pkEzk8Ub185xOn-nR93SqWYbJJixZH1H4i7OFD_wgaekT-zBoUB45kJbPgE4NN_tPp6Qlvqc-i1jvSqKQuj6yI8d7BvxKBdtS5G9OiB8h_BTZzY9FtpCG-qpwO4Aotqz72mrC2Nmmh6HOlKH1lqgctWBh1TnOmWfXCnjiU7J33gw3zNv3sEciKGEVVjy3DtgLFLGbm_ifQk" alt="Small Drifter sticker" class="w-7 h-7 rounded-full object-cover object-top border border-ink" data-stitch-original-src="5d843719731d8c15===../../images/drifter_pointing.jpg">
+          <span class="font-caption italic text-caption text-ink" data-design-text-token="caption">See ya!</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Drifter Pose Sheet, States Storyboard &amp; Build Notes — Gowrish</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b93dc2c3fcb41021===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#772432',
+        'on-primary': '#F7F5F0',
+        'primary-container': '#F3DCC0',
+        'on-primary-container': '#2A2220',
+        'secondary': '#C6A46A',
+        'on-secondary': '#2A2220',
+        'ink': '#2A2220',
+        'surface': '#F7F5F0',
+        'on-surface': '#202020',
+        'on-surface-variant': '#5F5852',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#202020',
+        'blob-peach': '#F3DCC0',
+        'blob-rose': '#EBCFC8',
+        'blob-sand': '#E8DCC4',
+        'warm-grey': '#A9A29A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'accent': ['"Instrument Serif"', 'sans-serif'],
+        'caption': ['"Instrument Serif"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '88px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['72px', { lineHeight: '66px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['26px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'accent-serif': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'caption': ['16px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '1.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'card-lift': '200ms',
+        'marquee-scroll': '24000ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'card-lift': '0ms',
+        'marquee-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'marquee-scroll': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .shadow-hard { box-shadow: 5px 5px 0px #2A2220; }
+    .shadow-hard-sm { box-shadow: 3px 3px 0px #2A2220; }
+    .paper-dots {
+      background-image: radial-gradient(rgba(169, 162, 154, 0.35) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen p-3xl">
+
+  <main class="max-w-7xl mx-auto flex flex-col gap-3xl">
+    <!-- HEADER -->
+    <header class="border-b-2 border-ink pb-lg flex items-end justify-between gap-lg">
+      <div>
+        <span class="font-label text-label-sm uppercase text-primary block mb-xs" data-design-text-token="label-sm">Character &amp; Motion Spec</span>
+        <h1 class="font-display text-display-lg text-on-surface uppercase" data-design-text-token="display-lg">
+          &#34;The Drifter&#34; <span class="text-primary">Master Sheet</span> &amp; States
+        </h1>
+      </div>
+      <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">Static Storyboard &amp; Handoff Reference</span>
+    </header>
+
+    <!-- MASTER POSE SHEET -->
+    <section class="flex flex-col gap-md">
+      <div class="flex items-baseline justify-between">
+        <h2 class="font-display text-display-md uppercase text-on-surface" data-design-text-token="display-md">01 Character Pose &amp; Expression Sheet</h2>
+        <span class="font-label text-label-sm uppercase text-on-surface-variant" data-design-text-token="label-sm">10 Poses + 5 Expressions • #2A2220 Ink</span>
+      </div>
+      <div class="bg-surface-card border-2 border-ink rounded-card p-lg shadow-hard">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNe9Nq5ulKAIAci3hjkDo1X0svSV25adY11CJIHWk-ga6zQBX9IzuONvTq327YPBAiQA2bhjKV3nXRE8MP5IhKrakZIOISH4isMjnCN5j0jEEXE1Ge8ZB5kJPTeEIdP6606lB9oX4dBuNCzJNrCKJoFE63y4djCq07k6tpqV6cBUoUa0EG5PTnfcIc-MvuTEre16soe_adUbasVIuTqLp9Mivs3SI0uZrLgDKSfKFntMODHmvaYUbHcJq4" alt="Master 10-pose and 5-expression sheet for The Drifter" class="w-full rounded-md border-2 border-ink" data-stitch-original-src="8b2d66b4fc2c128e===../../images/drifter_pose_sheet.jpg">
+      </div>
+    </section>
+
+    <!-- STATES & TRANSITION FRAMES (STATIC STORYBOARD ROW) -->
+    <section class="flex flex-col gap-md">
+      <h2 class="font-display text-display-md uppercase text-on-surface" data-design-text-token="display-md">02 States &amp; Transition Storyboard</h2>
+      <div class="grid grid-cols-3 gap-lg">
+        <!-- Frame 1: Idle -> Hat-Tip -->
+        <article class="bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-sm">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Frame 01 • Idle → Hat-Tip</span>
+          <div class="bg-blob-peach border-2 border-ink rounded-md p-md h-40 flex items-center justify-around">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBIcj-cYj6comJrfpABjXAXR70b5liUwf3DzDBz48vs9RD2I3CNRhUCO61esNV8zUsSXA42yxHoD6z7eOS0HZkHopfE7eZrMKy_8kulay7NwxRNpV4VN17atvcSoxP6yFk3bzQRefOhBYojdbTLnUnXvfj78kN-57_t6HUpUYNq96iFYyW8dCC77c3auTzg8Gg285cGaqrAj3XAgv7w5zgVsg0Xs7qWLmSeGaBRM17qZez0taO4ltEVPlYN" alt="Idle pose" class="h-32 object-contain mix-blend-multiply" data-stitch-original-src="78abc231df43aaf7===../../images/drifter_signboard.jpg">
+            <span class="material-symbols-outlined text-ink">arrow_forward</span>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADxguywid0b8DVs-s6QedDSzWU2snbyvGfVedbWdLlbWC7pkEzk8Ub185xOn-nR93SqWYbJJixZH1H4i7OFD_wgaekT-zBoUB45kJbPgE4NN_tPp6Qlvqc-i1jvSqKQuj6yI8d7BvxKBdtS5G9OiB8h_BTZzY9FtpCG-qpwO4Aotqz72mrC2Nmmh6HOlKH1lqgctWBh1TnOmWfXCnjiU7J33gw3zNv3sEciKGEVVjy3DtgLFLGbm_ifQk" alt="Hat-tip pose" class="h-32 object-contain mix-blend-multiply" data-stitch-original-src="5d843719731d8c15===../../images/drifter_pointing.jpg">
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Subtle 4s idle breath shifts into a crisp hat-tip when hovering the hero blob.</p>
+        </article>
+
+        <!-- Frame 2: Page Transition Walking -->
+        <article class="bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-sm">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Frame 02 • Page Transition</span>
+          <div class="bg-blob-sand border-2 border-ink rounded-md p-md h-40 flex flex-col justify-end relative overflow-hidden">
+            <div class="flex items-center justify-between border-t-2 border-ink pt-sm">
+              <span class="font-caption italic text-caption text-ink" data-design-text-token="caption">Dust-puff trail</span>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrADxguywid0b8DVs-s6QedDSzWU2snbyvGfVedbWdLlbWC7pkEzk8Ub185xOn-nR93SqWYbJJixZH1H4i7OFD_wgaekT-zBoUB45kJbPgE4NN_tPp6Qlvqc-i1jvSqKQuj6yI8d7BvxKBdtS5G9OiB8h_BTZzY9FtpCG-qpwO4Aotqz72mrC2Nmmh6HOlKH1lqgctWBh1TnOmWfXCnjiU7J33gw3zNv3sEciKGEVVjy3DtgLFLGbm_ifQk" alt="Walking across bottom" class="w-12 h-16 object-contain mix-blend-multiply" data-stitch-original-src="5d843719731d8c15===../../images/drifter_pointing.jpg">
+            </div>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Tinted paper overlay sweeps in while The Drifter walks across the bottom edge.</p>
+        </article>
+
+        <!-- Frame 3: Hover Reaction -->
+        <article class="bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-sm">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Frame 03 • Card Hover Reaction</span>
+          <div class="bg-surface border-2 border-ink rounded-md p-md h-40 relative flex items-center justify-center">
+            <div class="bg-blob-rose border-2 border-ink rounded-md px-md py-sm shadow-hard">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">View Case →</span>
+            </div>
+            <span class="absolute top-sm right-sm bg-surface-card border-2 border-ink rounded-full px-sm py-xs font-caption italic text-caption" data-design-text-token="caption">&#34;Nice one.&#34;</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Card lifts, offset shadow deepens, and peeking Drifter pops a micro-bubble.</p>
+        </article>
+
+        <!-- Frame 4: Speech Bubble Variants -->
+        <article class="bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-sm">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Frame 04 • Speech Bubbles</span>
+          <div class="bg-blob-peach border-2 border-ink rounded-md p-md h-40 flex flex-col justify-center gap-xs">
+            <span class="self-start bg-surface-card border-2 border-ink rounded-full px-sm py-xs font-caption italic text-caption" data-design-text-token="caption">&#34;Well, look who&#39;s here.&#34;</span>
+            <span class="self-end bg-surface-card border-2 border-ink rounded-full px-sm py-xs font-caption italic text-caption" data-design-text-token="caption">&#34;Take a look around.&#34;</span>
+            <span class="self-start bg-surface-card border-2 border-ink rounded-full px-sm py-xs font-caption italic text-caption" data-design-text-token="caption">&#34;Pleased to meet ya.&#34;</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Instrument Serif italic inside pill containers with 2px ink borders.</p>
+        </article>
+
+        <!-- Frame 5: Mobile Menu Open -->
+        <article class="bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-sm">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Frame 05 • Mobile Sheet Open</span>
+          <div class="bg-surface border-2 border-ink rounded-md p-md h-40 flex flex-col justify-between">
+            <div class="font-display text-display-md-mobile text-primary uppercase leading-none" data-design-text-token="display-md-mobile">HOME / WORK / ABOUT</div>
+            <div class="flex justify-between items-center">
+              <span class="px-sm py-xs bg-primary text-on-primary border-2 border-ink rounded font-label text-label-sm uppercase" data-design-text-token="label-sm">Let&#39;s Talk</span>
+              <span class="font-caption italic text-caption" data-design-text-token="caption">Tiny waving sticker</span>
+            </div>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Full-screen sheet with condensed display links and 44px+ touch targets.</p>
+        </article>
+
+        <!-- Frame 6: Reduced Motion -->
+        <article class="bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-sm">
+          <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Frame 06 • Reduced Motion</span>
+          <div class="bg-blob-sand border-2 border-ink rounded-md p-md h-40 flex flex-col items-center justify-center gap-xs">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD7mpJGGSkgKV5mRgA4FFuOFYzvb6FJLoxrLq19ACNsuWDW6IxkzMPrqbun44d6wRq2WQAzo-_q29HkfeUavtxiC0EflhSKiD5hYwKnNaghb9_itGyjqJXyyrSNJJgYCaZcJGQ60uuSW5-BMpGkVnjE1RykFwv92Aro76aLSnIU1SXy2OL7fwEhlOrHeqoGF4BZIfG8CqvMPb_KdjOgnaJGnl7vCd-kexEqX5pOAoWFAFWObbxxeQ" alt="Static pose" class="w-20 h-20 object-contain mix-blend-multiply" data-stitch-original-src="767caacd4fd9e9fd===../../images/drifter_crate.jpg">
+            <span class="font-label text-label-sm uppercase text-ink" data-design-text-token="label-sm">Static Pose • No Marquee</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Honours prefers-reduced-motion: disables walking transitions and marquee scroll.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DESIGN vs BUILD NOTE -->
+    <section class="bg-blob-sand border-2 border-ink rounded-card p-2xl grid grid-cols-2 gap-xl">
+      <div>
+        <span class="font-label text-label-sm uppercase text-primary block mb-xs" data-design-text-token="label-sm">Design vs Build Note</span>
+        <h2 class="font-display text-display-md uppercase text-on-surface mb-sm" data-design-text-token="display-md">Designed in Stitch</h2>
+        <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+          Layouts, responsive 1440px &amp; 390px grids, component kit tokens, colour palette, three-voice typography, character placement rules, and static pose/storyboard references.
+        </p>
+      </div>
+      <div>
+        <span class="font-label text-label-sm uppercase text-primary block mb-xs" data-design-text-token="label-sm">Engineering Handoff</span>
+        <h2 class="font-display text-display-md uppercase text-on-surface mb-sm" data-design-text-token="display-md">To Be Built Later</h2>
+        <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+          Final vector character artwork as layered SVGs (separate hat, eyes, arm, and body groups), idle/blink/hat-tip animation (CSS/GSAP or Lottie), walking page transitions (Framer Motion or GSAP), hover reactions, speech-bubble typing, scroll entrances, and prefers-reduced-motion fallbacks.
+        </p>
+      </div>
+    </section>
+  </main>
+
+
+
+</body></html>

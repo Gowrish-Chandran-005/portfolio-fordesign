@@ -1,0 +1,386 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solstice 26 — Project Detail — Gowrish</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="b93dc2c3fcb41021===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#772432',
+        'on-primary': '#F7F5F0',
+        'primary-container': '#F3DCC0',
+        'on-primary-container': '#2A2220',
+        'secondary': '#C6A46A',
+        'on-secondary': '#2A2220',
+        'ink': '#2A2220',
+        'surface': '#F7F5F0',
+        'on-surface': '#202020',
+        'on-surface-variant': '#5F5852',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#202020',
+        'blob-peach': '#F3DCC0',
+        'blob-rose': '#EBCFC8',
+        'blob-sand': '#E8DCC4',
+        'warm-grey': '#A9A29A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'card': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+      },
+      fontFamily: {
+        'display': ['"Anton"', 'sans-serif'],
+        'headline': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'accent': ['"Instrument Serif"', 'sans-serif'],
+        'caption': ['"Instrument Serif"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '88px', letterSpacing: '-1.5px', fontWeight: '400' }],
+        'display-xl-mobile': ['32px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg': ['72px', { lineHeight: '66px', letterSpacing: '-1px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md': ['48px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-md-mobile': ['26px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-sm': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'accent-serif': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'caption': ['16px', { lineHeight: '22px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '1.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '1px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'button-press': '120ms',
+        'card-lift': '200ms',
+        'marquee-scroll': '24000ms',
+      },
+      transitionDelay: {
+        'button-press': '0ms',
+        'card-lift': '0ms',
+        'marquee-scroll': '0ms',
+      },
+      transitionTimingFunction: {
+        'button-press': 'cubic-bezier(0.2, 0, 0, 1)',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'marquee-scroll': 'linear',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .shadow-hard { box-shadow: 5px 5px 0px #2A2220; }
+    .shadow-hard-sm { box-shadow: 3px 3px 0px #2A2220; }
+    .shadow-nav { box-shadow: 0 8px 24px rgba(42, 34, 32, 0.08); }
+    .paper-dots {
+      background-image: radial-gradient(rgba(169, 162, 154, 0.35) 1px, transparent 1px);
+      background-size: 16px 16px;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen overflow-x-hidden">
+
+  <!-- GLOBAL FLOATING NAV -->
+  <header class="sticky top-lg z-40 px-3xl">
+    <nav aria-label="Primary" class="max-w-7xl mx-auto bg-surface-card border-2 border-ink rounded-full px-xl py-sm shadow-nav flex items-center justify-between gap-lg">
+      <a href="#top" class="inline-flex items-center font-display text-display-md-mobile text-ink tracking-tight">
+        <span>G</span>
+        <span class="relative inline-flex items-center justify-center">
+          <span>O</span>
+          <svg class="w-3 h-3 text-secondary absolute" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"></path>
+          </svg>
+        </span>
+        <span>WRISH</span>
+      </a>
+      <ul class="flex items-center gap-xl">
+        <li><a href="#home" class="font-label text-label-lg uppercase text-on-surface hover:text-primary"><span data-design-text-token="label-lg">Home</span></a></li>
+        <li>
+          <a href="#work" class="relative font-label text-label-lg uppercase text-primary pb-xs">
+            <span data-design-text-token="label-lg">Work</span>
+            <svg class="absolute left-0 -bottom-xs w-full h-2 text-primary" viewBox="0 0 60 8" fill="none" aria-hidden="true">
+              <path d="M2 5.5C18 2.5 42 2.5 58 5.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"></path>
+            </svg>
+          </a>
+        </li>
+        <li><a href="#about" class="font-label text-label-lg uppercase text-on-surface hover:text-primary"><span data-design-text-token="label-lg">About</span></a></li>
+        <li><a href="#contact" class="font-label text-label-lg uppercase text-on-surface hover:text-primary"><span data-design-text-token="label-lg">Contact</span></a></li>
+      </ul>
+      <button type="button" class="inline-flex items-center justify-center bg-primary text-on-primary border-2 border-ink rounded px-lg py-sm shadow-hard uppercase font-label text-label-lg">
+        <span data-design-text-token="label-lg">Let&#39;s Talk</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top" class="max-w-7xl mx-auto px-3xl pt-2xl pb-3xl">
+    <!-- HERO ARTWORK + TITLE + META ROW -->
+    <section class="mb-3xl">
+      <div class="mb-lg flex items-center justify-between">
+        <a href="#work" class="inline-flex items-center gap-xs font-label text-label-lg uppercase text-ink hover:text-primary" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined">arrow_back</span> Back to Selected Work
+        </a>
+        <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">Case Study 01 / Poster &amp; Editorial</span>
+      </div>
+
+      <h1 class="font-display text-display-xl text-on-surface uppercase mb-lg" data-design-text-token="display-xl">
+        Solstice 26 <span class="text-primary">Exhibition</span>
+      </h1>
+
+      <!-- Meta Row -->
+      <div class="grid grid-cols-4 gap-lg border-y-2 border-ink py-md mb-xl">
+        <div>
+          <span class="font-label text-label-sm uppercase text-on-surface-variant block" data-design-text-token="label-sm">Role</span>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Art Direction &amp; Type</span>
+        </div>
+        <div>
+          <span class="font-label text-label-sm uppercase text-on-surface-variant block" data-design-text-token="label-sm">Tools</span>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Illustrator, InDesign</span>
+        </div>
+        <div>
+          <span class="font-label text-label-sm uppercase text-on-surface-variant block" data-design-text-token="label-sm">Year</span>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">2026</span>
+        </div>
+        <div>
+          <span class="font-label text-label-sm uppercase text-on-surface-variant block" data-design-text-token="label-sm">Duration</span>
+          <span class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">6 Weeks</span>
+        </div>
+      </div>
+
+      <!-- Full-bleed Hero Artwork -->
+      <div class="overflow-hidden rounded-card border-2 border-ink shadow-hard bg-blob-sand">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfqg4kJKRgcWUVaj3SSI6phtUUN56gZfYywXoGPhMpr6xOgXuWhjuq6cTtmEmvEuzxySIqov2HMW4MoOeVJ4FCU76jU6r-7ChtdwmE06kNiHdt9DK4wbYelVQ3vX0B-CcXgxBVEAuoeEYQaenQPmYLFDMlRVu9riMAh5lBHgcrIJaV2CBgmrlDm_i6krUuxi8HM2_pV7ieWFIx9vZtUMoUKzCbWYaqdYrIq7becj5lx6CgZtCzW_1kMpvmJ4kg" alt="Solstice 26 full-bleed hero poster" class="w-full h-96 object-cover" data-stitch-original-src="b8105f5aebae513f===../../images/work_solstice_poster.jpg">
+      </div>
+    </section>
+
+    <!-- TWO-COLUMN CASE STUDY LAYOUT WITH STICKY MINI PROGRESS -->
+    <div class="grid grid-cols-12 gap-2xl items-start">
+      <!-- Sticky Progress Indicator -->
+      <aside class="col-span-3 sticky top-28 bg-surface-card border-2 border-ink rounded-card p-lg hidden lg:block">
+        <span class="font-label text-label-sm uppercase text-primary block mb-md" data-design-text-token="label-sm">Case Index</span>
+        <ol class="flex flex-col gap-xs font-label text-label-sm uppercase text-on-surface-variant">
+          <li class="text-ink font-bold">01 Overview</li>
+          <li>02 Creative Brief</li>
+          <li>03 Objective</li>
+          <li>04 Concept Dev</li>
+          <li>05 Visual References</li>
+          <li>06 Colour Palette</li>
+          <li>07 Typography</li>
+          <li>08 Design Process</li>
+          <li>09 Final Artwork</li>
+          <li>10 Mockups</li>
+          <li>11 Reflection</li>
+        </ol>
+      </aside>
+
+      <!-- Main Vertical Story (Sections 01 - 11) -->
+      <div class="col-span-9 flex flex-col gap-3xl">
+
+        <!-- 01 OVERVIEW & 02 CREATIVE BRIEF & 03 OBJECTIVE -->
+        <section class="flex flex-col gap-lg">
+          <div class="flex items-center gap-md">
+            <span class="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm" data-design-text-token="label-sm">01</span>
+            <h2 class="font-display text-display-md uppercase text-on-surface" data-design-text-token="display-md">Overview</h2>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrADxguywid0b8DVs-s6QedDSzWU2snbyvGfVedbWdLlbWC7pkEzk8Ub185xOn-nR93SqWYbJJixZH1H4i7OFD_wgaekT-zBoUB45kJbPgE4NN_tPp6Qlvqc-i1jvSqKQuj6yI8d7BvxKBdtS5G9OiB8h_BTZzY9FtpCG-qpwO4Aotqz72mrC2Nmmh6HOlKH1lqgctWBh1TnOmWfXCnjiU7J33gw3zNv3sEciKGEVVjy3DtgLFLGbm_ifQk" alt="Small Drifter stamp" class="w-10 h-10 rounded-full border-2 border-ink object-cover object-top ml-auto" data-stitch-original-src="5d843719731d8c15===../../images/drifter_pointing.jpg">
+          </div>
+          <p class="font-body text-body-lg text-on-surface max-w-prose" data-design-text-token="body-lg">
+            Solstice 26 is an annual print and typography showcase celebrating independent poster makers. The identity anchors on warm paper stock, bold condensed display type, and geometric solar forms.
+          </p>
+
+          <div class="grid grid-cols-2 gap-lg pt-md">
+            <div class="bg-surface-card paper-dots border-2 border-ink rounded-card p-lg">
+              <span class="font-label text-label-sm uppercase text-primary block mb-xs" data-design-text-token="label-sm">02 Creative Brief</span>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Create a flagship street poster series and exhibition catalogue that reads crisply from twenty paces away while rewarding close inspection of ink grain and grid alignment.
+              </p>
+            </div>
+            <div class="bg-surface-card paper-dots border-2 border-ink rounded-card p-lg">
+              <span class="font-label text-label-sm uppercase text-primary block mb-xs" data-design-text-token="label-sm">03 Objective</span>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Unify six gallery rooms under one modular typographic grid and a limited three-ink risograph palette.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 04 CONCEPT DEVELOPMENT & 05 VISUAL REFERENCES -->
+        <section class="flex flex-col gap-lg">
+          <div class="flex items-center gap-md">
+            <span class="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm" data-design-text-token="label-sm">04</span>
+            <h2 class="font-display text-display-md uppercase text-on-surface" data-design-text-token="display-md">Concept &amp; References</h2>
+          </div>
+          <div class="grid grid-cols-3 gap-md">
+            <div class="bg-blob-peach border-2 border-ink rounded-md p-md h-44 flex flex-col justify-between">
+              <span class="font-label text-label-sm uppercase text-ink" data-design-text-token="label-sm">Grid Study A</span>
+              <div class="border-t-2 border-ink pt-xs font-caption italic text-caption" data-design-text-token="caption">Asymmetric 3:5 split</div>
+            </div>
+            <div class="bg-blob-rose border-2 border-ink rounded-md p-md h-44 flex flex-col justify-between">
+              <span class="font-label text-label-sm uppercase text-ink" data-design-text-token="label-sm">Grid Study B</span>
+              <div class="border-t-2 border-ink pt-xs font-caption italic text-caption" data-design-text-token="caption">Solar horizon arc</div>
+            </div>
+            <div class="overflow-hidden border-2 border-ink rounded-md h-44 bg-surface-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCh5_t9ibPDdhP3V_f1V4njHulQ02OD-6o-kt910iRrjyI54EbMNx6jsFKEBzveBDC5Ft5Y2Z4Iqz96OJqKHP0FzEK4-W-ITollP5ihhOl1eSdygGyKGyiNo24QelIZU32YyNsUN0hn4B6eiK3m-qkGKAvum7siUImwCX8GKWgBxLTJgl-glHL-nPDlwKbnQae9U00fLmXSRAMR5GUgrGYHJRs9fbYx7BXMVu7A47sBBYIvELrfmCd0M9yg0A" alt="Moodboard colour reference" class="w-full h-full object-cover" data-stitch-original-src="23d26e7d889fae5b===../../images/work_chroma_theory.jpg">
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 COLOUR PALETTE -->
+        <section class="flex flex-col gap-lg">
+          <div class="flex items-center gap-md">
+            <span class="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm" data-design-text-token="label-sm">06</span>
+            <h2 class="font-display text-display-md uppercase text-on-surface" data-design-text-token="display-md">Colour Palette</h2>
+          </div>
+          <div class="grid grid-cols-4 gap-md">
+            <div class="border-2 border-ink rounded-md overflow-hidden bg-surface-card">
+              <div class="h-24 bg-primary border-b-2 border-ink"></div>
+              <div class="p-sm">
+                <span class="font-label text-label-sm uppercase block" data-design-text-token="label-sm">Burgundy Ink</span>
+                <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">#772432</span>
+              </div>
+            </div>
+            <div class="border-2 border-ink rounded-md overflow-hidden bg-surface-card">
+              <div class="h-24 bg-secondary border-b-2 border-ink"></div>
+              <div class="p-sm">
+                <span class="font-label text-label-sm uppercase block" data-design-text-token="label-sm">Muted Gold</span>
+                <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">#C6A46A</span>
+              </div>
+            </div>
+            <div class="border-2 border-ink rounded-md overflow-hidden bg-surface-card">
+              <div class="h-24 bg-blob-peach border-b-2 border-ink"></div>
+              <div class="p-sm">
+                <span class="font-label text-label-sm uppercase block" data-design-text-token="label-sm">Warm Peach</span>
+                <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">#F3DCC0</span>
+              </div>
+            </div>
+            <div class="border-2 border-ink rounded-md overflow-hidden bg-surface-card">
+              <div class="h-24 bg-ink border-b-2 border-ink"></div>
+              <div class="p-sm">
+                <span class="font-label text-label-sm uppercase block" data-design-text-token="label-sm">Charcoal Ink</span>
+                <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">#2A2220</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 07 TYPOGRAPHY & 08 DESIGN PROCESS -->
+        <section class="flex flex-col gap-lg">
+          <div class="flex items-center gap-md">
+            <span class="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm" data-design-text-token="label-sm">07</span>
+            <h2 class="font-display text-display-md uppercase text-on-surface" data-design-text-token="display-md">Typography &amp; Process</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-lg">
+            <div class="bg-surface-card border-2 border-ink rounded-card p-lg">
+              <span class="font-label text-label-sm uppercase text-primary block mb-sm" data-design-text-token="label-sm">Display — Anton</span>
+              <p class="font-display text-display-lg text-on-surface uppercase leading-none" data-design-text-token="display-lg">Aa Bb Cc 26</p>
+            </div>
+            <div class="bg-surface-card border-2 border-ink rounded-card p-lg">
+              <span class="font-label text-label-sm uppercase text-primary block mb-sm" data-design-text-token="label-sm">Accent — Instrument Serif</span>
+              <p class="font-accent italic text-display-md-mobile text-on-surface" data-design-text-token="display-md-mobile">Editorial captions &amp; notes</p>
+            </div>
+          </div>
+
+          <!-- 08 Horizontal Step Timeline -->
+          <div class="grid grid-cols-4 gap-md pt-sm">
+            <div class="bg-blob-sand border-2 border-ink rounded-md p-md">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Step 01</span>
+              <p class="font-headline text-headline-sm text-ink mt-xs" data-design-text-token="headline-sm">Thumbnails</p>
+            </div>
+            <div class="bg-blob-peach border-2 border-ink rounded-md p-md">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Step 02</span>
+              <p class="font-headline text-headline-sm text-ink mt-xs" data-design-text-token="headline-sm">Type Grid</p>
+            </div>
+            <div class="bg-blob-rose border-2 border-ink rounded-md p-md">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Step 03</span>
+              <p class="font-headline text-headline-sm text-ink mt-xs" data-design-text-token="headline-sm">Ink Proofs</p>
+            </div>
+            <div class="bg-surface-card border-2 border-ink rounded-md p-md">
+              <span class="font-label text-label-sm uppercase text-primary" data-design-text-token="label-sm">Step 04</span>
+              <p class="font-headline text-headline-sm text-ink mt-xs" data-design-text-token="headline-sm">Press Run</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 09 FINAL ARTWORK & 10 MOCKUPS -->
+        <section class="flex flex-col gap-lg">
+          <div class="flex items-center gap-md">
+            <span class="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm" data-design-text-token="label-sm">09</span>
+            <h2 class="font-display text-display-md uppercase text-on-surface" data-design-text-token="display-md">Final Artwork &amp; Mockups</h2>
+          </div>
+          <div class="grid grid-cols-2 gap-lg">
+            <div class="overflow-hidden rounded-card border-2 border-ink bg-surface-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcIvYtod43ahSv4RjKx2prNbCS-QsJ7tovBgIjIokKHZtuhdJbWqWLPy-xG_woCNOaz53mx7iC18UC0Q7vnKtRJDnsdjXs_0zAl4PMwqX-5Kbb8Pq7QZjbamPjxNJdFc8LJ0XhVsDVhVj121J1dIzFv_1m1NdM_gEMdUB-sLkptIZYtzmrQppEF0Jv5yrzFHomXfu5-83w8eFq7qPAYaeOliyYgB9TwSyo-Pm5jBvMm6L7WL0GziK9yg" alt="Framed poster and canvas tote bag mockup" class="w-full h-80 object-cover" data-stitch-original-src="386b36de78d0b2dd===../../images/work_tote_mockup.jpg">
+            </div>
+            <div class="overflow-hidden rounded-card border-2 border-ink bg-surface-card">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrByE2LHC0QiJK4W6u7lTYXm4QSJ2ifXZ5YN_JdNKLEORgdqQM23lZ8Sw6dhOjdNP7gUEWsXAvgy_xHu7UgNKatJFCLpzz5Up-aZ56In7xqW7iZBdkq-3HoZmLCbeZAyo_UDyMvtaDt9qyLVbubEWcxQ3Ah12-tS4th9KevLF5SZGYfoENalzMW_0MFj-iaF-OPILijl-kh1ui6Mu7rNQN7-clqBL-MZQQoj_KaD1BTnYAq3zGtZqeNars8_" alt="Editorial zine spread mockup" class="w-full h-80 object-cover" data-stitch-original-src="a933ccd980a09791===../../images/work_desert_zines.jpg">
+            </div>
+          </div>
+        </section>
+
+        <!-- 11 REFLECTION + NEXT PROJECT CARD -->
+        <section class="flex flex-col gap-xl">
+          <blockquote class="bg-blob-peach border-2 border-ink rounded-card p-2xl">
+            <span class="font-label text-label-sm uppercase text-primary block mb-sm" data-design-text-token="label-sm">11 Reflection</span>
+            <p class="font-accent italic text-display-md-mobile text-ink" data-design-text-token="display-md-mobile">
+              &#34;Limiting the press run to three inks forced every typographic proportion to carry twice the weight—proof that restraint sharpens voice.&#34;
+            </p>
+          </blockquote>
+
+          <a href="#next-project" class="bg-surface-card border-2 border-ink rounded-card p-xl shadow-hard flex items-center justify-between hover:bg-blob-sand transition-colors">
+            <div>
+              <span class="font-label text-label-sm uppercase text-primary block" data-design-text-token="label-sm">Next Project</span>
+              <span class="font-display text-display-md text-ink uppercase" data-design-text-token="display-md">Kino Film Festival →</span>
+            </div>
+            <span class="material-symbols-outlined text-ink">arrow_forward</span>
+          </a>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="border-t-2 border-ink bg-surface-card">
+    <div class="max-w-7xl mx-auto px-3xl py-xl flex flex-wrap items-center justify-between gap-lg">
+      <div class="flex items-center gap-lg">
+        <span class="font-display text-display-md-mobile text-ink" data-design-text-token="display-md-mobile">GOWRISH</span>
+        <span class="font-caption italic text-caption text-on-surface-variant" data-design-text-token="caption">© 2026 Gowrish</span>
+      </div>
+      <nav aria-label="Footer" class="flex items-center gap-lg">
+        <a href="#home" class="font-label text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">Home</a>
+        <a href="#work" class="font-label text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">Work</a>
+        <a href="#about" class="font-label text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">About</a>
+        <a href="#contact" class="font-label text-label-sm uppercase text-on-surface" data-design-text-token="label-sm">Contact</a>
+      </nav>
+      <div class="inline-flex items-center gap-xs bg-blob-peach border-2 border-ink rounded-full px-sm py-xs">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrADxguywid0b8DVs-s6QedDSzWU2snbyvGfVedbWdLlbWC7pkEzk8Ub185xOn-nR93SqWYbJJixZH1H4i7OFD_wgaekT-zBoUB45kJbPgE4NN_tPp6Qlvqc-i1jvSqKQuj6yI8d7BvxKBdtS5G9OiB8h_BTZzY9FtpCG-qpwO4Aotqz72mrC2Nmmh6HOlKH1lqgctWBh1TnOmWfXCnjiU7J33gw3zNv3sEciKGEVVjy3DtgLFLGbm_ifQk" alt="Small Drifter sticker" class="w-7 h-7 rounded-full object-cover object-top border border-ink" data-stitch-original-src="5d843719731d8c15===../../images/drifter_pointing.jpg">
+        <span class="font-caption italic text-caption text-ink" data-design-text-token="caption">See ya!</span>
+      </div>
+    </div>
+  </footer>
+
+
+
+</body></html>

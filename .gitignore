@@ -1,0 +1,15 @@
+node_modules/
+.next/
+build/
+dist/
+coverage/
+.vite/
+.cache/
+.aistudio/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp
+.env*
+!.env.example
