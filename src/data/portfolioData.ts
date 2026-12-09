@@ -51,17 +51,15 @@ export interface ProjectItem {
     | 'archive-grid';
   role: string;
   tools: string;
-  duration: string;
   subtitleMeta: string;
   overview: string;
-  creativeBrief: string;
-  objective: string;
+  creativeBrief?: string;
+  objective?: string;
   palette: PaletteSwatch[];
   typographyPrimary: { label: string; sample: string };
   typographyAccent: { label: string; sample: string };
   galleryImages: GalleryImageItem[];
-  reflection: string;
-  missingInfoNotes?: string[];
+  reflection?: string;
 }
 
 export const CATEGORIES: ProjectCategory[] = [
@@ -90,16 +88,11 @@ export const PROJECTS: ProjectItem[] = [
     coverImage: '/images/projects/cinema-series-posters/red-dead-redemption-arthur-morgan.png',
     image: '/images/projects/cinema-series-posters/red-dead-redemption-arthur-morgan.png',
     imageAlt: 'Red Dead Redemption II — Arthur Morgan three-panel Western triptych poster',
-    role: '[Placeholder: Add your role]',
-    tools: '[Placeholder: Add tools used]',
-    duration: '[Placeholder: Add timeline]',
+    role: 'Poster Designer',
+    tools: 'Adobe Photoshop',
     subtitleMeta: 'Project 01 / Game, Series & Film Posters (4 Artworks)',
     overview:
       'A curated collection of four portrait poster compositions (~3:4 and 4:5) led by the Red Dead Redemption II Arthur Morgan triptych—combining split-panel framing, distressed Western color grading, and character-driven typography—alongside Dexter, The Boys, and Inception.',
-    creativeBrief:
-      '[Placeholder: Add the creative brief or personal goal behind this poster series.]',
-    objective:
-      '[Placeholder: Add the visual or compositional objective you set for these posters.]',
     palette: [
       { name: 'Frontier Scarlet', hex: '#B82318' },
       { name: 'Sunset Amber', hex: '#E8A848' },
@@ -145,14 +138,6 @@ export const PROJECTS: ProjectItem[] = [
         aspect: 'portrait',
       },
     ],
-    reflection:
-      '[Placeholder: Add your design notes or reflection on creating this poster series.]',
-    missingInfoNotes: [
-      'Year of creation',
-      'Tools used (e.g., Photoshop, Illustrator)',
-      'Creative brief, design objective, and reflection',
-      'Confirmation on INCEPTION BEFORE.png (whether this is the intended final export)',
-    ],
   },
   {
     id: 'sports-tribute-posters',
@@ -173,16 +158,11 @@ export const PROJECTS: ProjectItem[] = [
     coverImage: '/images/projects/sports-tribute-posters/virat-kohli-18.png',
     image: '/images/projects/sports-tribute-posters/virat-kohli-18.png',
     imageAlt: 'Virat Kohli 18 layered jersey-number portrait poster signed Gowrish',
-    role: '[Placeholder: Add your role]',
-    tools: '[Placeholder: Add tools used]',
-    duration: '[Placeholder: Add timeline]',
+    role: 'Poster Designer',
+    tools: 'Adobe Photoshop',
     subtitleMeta: 'Project 02 / Sports Tribute Posters (5 Artworks)',
     overview:
       'Five portrait (1080 × 1350) athlete tribute posters exploring bold condensed typography, outline-and-solid text stacking, gritty grain treatments, and stat-driven compositions across cricket and football.',
-    creativeBrief:
-      '[Placeholder: Add the context or inspiration for these athlete tribute posters (and clarify the POSTIFYY GC mark if part of a social page).]',
-    objective:
-      '[Placeholder: Add your design objective for this sports series.]',
     palette: [
       { name: 'Kohli Burgundy', hex: '#6E1115' },
       { name: 'Stage Royal Blue', hex: '#0B43B8' },
@@ -234,14 +214,6 @@ export const PROJECTS: ProjectItem[] = [
         aspect: 'portrait',
       },
     ],
-    reflection:
-      '[Placeholder: Add your notes on typography treatments, photo grading, or lessons learned.]',
-    missingInfoNotes: [
-      'Year of creation',
-      'Tools used',
-      'Context for POSTIFYY GC / DRIVEXPULL marks and whether these should remain grouped together',
-      'Creative brief, objective, and reflection',
-    ],
   },
   {
     id: 'sol-vit-toastmasters',
@@ -266,16 +238,11 @@ export const PROJECTS: ProjectItem[] = [
       '/images/projects/toastmasters-sol-vit/sol-vit-299-last-voyage-to-ithaca.png',
     imageAlt:
       'SOL-VIT Toastmasters #299 The Last Voyage to Ithaca Trojan horse event poster',
-    role: 'VPPR — TM Gowrish Chandran',
-    tools: '[Placeholder: Add tools used]',
-    duration: '2026 (Meetings #285 – #299)',
+    role: 'Poster Designer',
+    tools: 'Adobe Photoshop',
     subtitleMeta: 'Project 03 / SOL-VIT Toastmasters International (8 Creatives)',
     overview:
       'A series of eight 1080 × 1080 social media meeting posters created for SOL-VIT Toastmasters International (credited as VPPR — TM Gowrish Chandran). Each creative adapts a distinct visual theme—from Trojan mythology and Money Heist to Top Gun and the Oscars—while locking to the club’s recurring burgundy, navy, gold, and footer-bar system.',
-    creativeBrief:
-      '[Placeholder: Add your VPPR creative brief or club communication goals for SOL-VIT meeting promotions.]',
-    objective:
-      '[Placeholder: Add any engagement or attendance goals/results if you would like to share them.]',
     palette: [
       { name: 'Toastmasters Maroon', hex: '#772432' },
       { name: 'Club Navy', hex: '#133B5C' },
@@ -348,14 +315,6 @@ export const PROJECTS: ProjectItem[] = [
         aspect: 'square',
       },
     ],
-    reflection:
-      '[Placeholder: Add your reflection on managing the visual identity and weekly turnaround as VPPR.]',
-    missingInfoNotes: [
-      'Tools used (e.g., Canva / Photoshop / Illustrator)',
-      'Confirmation on duplicate #293 numbering across Table Topics Round Robin (15 Oct) and The Valley of Peace (7 Oct)',
-      'Confirmation on filename 288.png vs poster text #298 (Royal Mint Heist)',
-      'Creative brief, campaign results, and reflection',
-    ],
   },
   {
     id: 'vit-dramatics-agneepath',
@@ -380,16 +339,11 @@ export const PROJECTS: ProjectItem[] = [
       '/images/projects/vit-dramatics-club/vit-dramatics-agneepath-musical-en.jpg',
     imageAlt:
       'VIT Dramatics Club Agneepath Musical promotional poster for 1st Sep 2026 at Anna Auditorium',
-    role: '[Placeholder: Add your role in VIT Dramatics Club]',
-    tools: '[Placeholder: Add tools used]',
-    duration: '[Placeholder: Add timeline]',
+    role: 'Poster Designer',
+    tools: 'Adobe Photoshop',
     subtitleMeta: 'Project 04 / VIT Dramatics Club Event Campaign (2 Posters)',
     overview:
       'Two 1080 × 1350 event posters created for VIT Dramatics Club’s production of Agneepath Musical (1st Sep 2026, 4:00 PM at Anna Auditorium). The campaign pairs a warm amber-gold English key visual featuring a cinema projector beam and throne composition with a bold sunburst Tamil companion poster titled எம் சிரம்.',
-    creativeBrief:
-      '[Placeholder: Add the event brief or concept behind pairing the English and Tamil posters.]',
-    objective:
-      '[Placeholder: Add the promotional objective or audience reach goals for the production.]',
     palette: [
       { name: 'Stage Amber', hex: '#D98218' },
       { name: 'Dramatic Crimson', hex: '#8C1D18' },
@@ -419,13 +373,6 @@ export const PROJECTS: ProjectItem[] = [
         caption: '1080 × 1350 · Sunburst silhouette companion poster for the same event',
         aspect: 'portrait',
       },
-    ],
-    reflection:
-      '[Placeholder: Add your notes on adapting the production theme across English and Tamil visual languages.]',
-    missingInfoNotes: [
-      'Specific role/designation for VIT Dramatics Club',
-      'Tools used',
-      'Creative brief, production context, and reflection',
     ],
   },
 ];

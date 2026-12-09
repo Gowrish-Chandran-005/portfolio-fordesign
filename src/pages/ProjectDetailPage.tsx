@@ -5,7 +5,6 @@ import {
   FadeIn,
   ScaleReveal,
   ScrollReveal,
-  SlideUp,
   StaggerContainer,
   StaggerItem,
 } from '../components/motion/ScrollReveal';
@@ -20,16 +19,11 @@ interface ProjectDetailPageProps {
 
 const CASE_SECTIONS = [
   { id: 'overview', label: '01 Overview' },
-  { id: 'brief', label: '02 Creative Brief' },
-  { id: 'objective', label: '03 Objective' },
-  { id: 'main-artwork', label: '04 Main Artwork' },
-  { id: 'gallery', label: '05 Campaign Gallery' },
-  { id: 'palette', label: '06 Colour Palette' },
-  { id: 'typography', label: '07 Typography' },
-  { id: 'reflection', label: '08 Project Notes' },
+  { id: 'main-artwork', label: '02 Main Artwork' },
+  { id: 'gallery', label: '03 Campaign Gallery' },
+  { id: 'palette', label: '04 Colour Palette' },
+  { id: 'typography', label: '05 Typography' },
 ];
-
-const isPlaceholderText = (text: string) => text.trim().startsWith('[Placeholder:');
 
 export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
   project,
@@ -136,24 +130,18 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           </h1>
         </ScrollReveal>
 
-        {/* Meta Row */}
+        {/* Meta Row — Role & Tools Only */}
         <StaggerContainer
           immediate
           stagger={STAGGER_TIMING.tight}
           delayChildren={0.1}
-          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-md sm:gap-lg border-y-2 border-ink py-md mb-xl"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-md sm:gap-lg border-y-2 border-ink py-md mb-xl"
         >
           <StaggerItem variant="paragraph">
             <span className="font-label text-label-sm uppercase text-on-surface-variant block">
               Role
             </span>
-            <span
-              className={`font-headline text-body-lg sm:text-headline-sm font-bold break-words ${
-                isPlaceholderText(project.role)
-                  ? 'italic text-on-surface-variant'
-                  : 'text-on-surface'
-              }`}
-            >
+            <span className="font-headline text-body-lg sm:text-headline-sm font-bold text-on-surface break-words">
               {project.role}
             </span>
           </StaggerItem>
@@ -161,40 +149,8 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             <span className="font-label text-label-sm uppercase text-on-surface-variant block">
               Tools
             </span>
-            <span
-              className={`font-headline text-body-lg sm:text-headline-sm font-bold break-words ${
-                isPlaceholderText(project.tools)
-                  ? 'italic text-on-surface-variant'
-                  : 'text-on-surface'
-              }`}
-            >
+            <span className="font-headline text-body-lg sm:text-headline-sm font-bold text-on-surface break-words">
               {project.tools}
-            </span>
-          </StaggerItem>
-          <StaggerItem variant="paragraph">
-            <span className="font-label text-label-sm uppercase text-on-surface-variant block">
-              Year
-            </span>
-            <span
-              className={`font-headline text-body-lg sm:text-headline-sm font-bold tabular-nums ${
-                project.year ? 'text-on-surface' : 'italic text-on-surface-variant'
-              }`}
-            >
-              {project.year || '[Placeholder: Year]'}
-            </span>
-          </StaggerItem>
-          <StaggerItem variant="paragraph">
-            <span className="font-label text-label-sm uppercase text-on-surface-variant block">
-              Timeline / Scope
-            </span>
-            <span
-              className={`font-headline text-body-lg sm:text-headline-sm font-bold tabular-nums break-words ${
-                isPlaceholderText(project.duration)
-                  ? 'italic text-on-surface-variant'
-                  : 'text-on-surface'
-              }`}
-            >
-              {project.duration}
             </span>
           </StaggerItem>
         </StaggerContainer>
@@ -289,7 +245,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
 
         {/* Main Vertical Story */}
         <div className="lg:col-span-9 flex flex-col gap-2xl md:gap-3xl">
-          {/* 01 OVERVIEW & 02 CREATIVE BRIEF & 03 OBJECTIVE */}
+          {/* 01 OVERVIEW */}
           <section id="overview" className="scroll-mt-28 flex flex-col gap-lg">
             <ScrollReveal variant="heading" className="flex items-center gap-md">
               <span className="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
@@ -310,55 +266,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                 {project.overview}
               </p>
             </ScrollReveal>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-lg pt-md">
-              <ScrollReveal variant="card" delay={0}>
-                <div
-                  id="brief"
-                  className="scroll-mt-28 bg-surface-card paper-dots border-2 border-ink rounded-card p-lg h-full card-lift"
-                >
-                  <span className="font-label text-label-sm uppercase text-primary block mb-xs">
-                    02 Creative Brief
-                  </span>
-                  <p
-                    className={`font-body text-body-md ${
-                      isPlaceholderText(project.creativeBrief)
-                        ? 'italic text-on-surface-variant'
-                        : 'text-on-surface-variant'
-                    }`}
-                  >
-                    {project.creativeBrief}
-                  </p>
-                </div>
-              </ScrollReveal>
-              <ScrollReveal variant="card" delay={0.1}>
-                <div
-                  id="objective"
-                  className="scroll-mt-28 bg-surface-card paper-dots border-2 border-ink rounded-card p-lg h-full card-lift"
-                >
-                  <span className="font-label text-label-sm uppercase text-primary block mb-xs">
-                    03 Design Objective
-                  </span>
-                  <p
-                    className={`font-body text-body-md ${
-                      isPlaceholderText(project.objective)
-                        ? 'italic text-on-surface-variant'
-                        : 'text-on-surface-variant'
-                    }`}
-                  >
-                    {project.objective}
-                  </p>
-                </div>
-              </ScrollReveal>
-            </div>
           </section>
 
-          {/* 04 MAIN ARTWORK */}
+          {/* 02 MAIN ARTWORK */}
           {project.galleryImages[0] && (
             <section id="main-artwork" className="scroll-mt-28 flex flex-col gap-lg">
               <ScrollReveal variant="heading" className="flex items-center gap-md">
                 <span className="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
-                  04
+                  02
                 </span>
                 <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
                   Main Artwork
@@ -397,12 +312,12 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             </section>
           )}
 
-          {/* 05 CAMPAIGN & SERIES GALLERY */}
+          {/* 03 CAMPAIGN & SERIES GALLERY */}
           <section id="gallery" className="scroll-mt-28 flex flex-col gap-lg">
             <ScrollReveal variant="heading" className="flex items-center justify-between gap-md">
               <div className="flex items-center gap-md">
                 <span className="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
-                  05
+                  03
                 </span>
                 <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
                   Complete Artwork Gallery
@@ -462,12 +377,12 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             </div>
           </section>
 
-          {/* 06 COLOUR PALETTE */}
+          {/* 04 COLOUR PALETTE */}
           <section id="palette" className="scroll-mt-28 flex flex-col gap-lg">
             <ScrollReveal variant="heading" className="flex items-center justify-between gap-md">
               <div className="flex items-center gap-md">
                 <span className="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
-                  06
+                  04
                 </span>
                 <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
                   Colour Palette
@@ -510,11 +425,11 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             </StaggerContainer>
           </section>
 
-          {/* 07 TYPOGRAPHY */}
+          {/* 05 TYPOGRAPHY */}
           <section id="typography" className="scroll-mt-28 flex flex-col gap-lg">
             <ScrollReveal variant="heading" className="flex items-center gap-md">
               <span className="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
-                07
+                05
               </span>
               <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
                 Typography Details
@@ -548,25 +463,8 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             </StaggerContainer>
           </section>
 
-          {/* 08 REFLECTION + NEXT PROJECT CARD */}
-          <section id="reflection" className="scroll-mt-28 flex flex-col gap-xl">
-            <SlideUp>
-              <blockquote className="bg-blob-peach border-2 border-ink rounded-card p-lg md:p-2xl">
-                <span className="font-label text-label-sm uppercase text-primary block mb-sm">
-                  08 Project Notes &amp; Reflection
-                </span>
-                <p
-                  className={`font-accent italic text-display-md-mobile ${
-                    isPlaceholderText(project.reflection)
-                      ? 'text-on-surface-variant'
-                      : 'text-ink'
-                  }`}
-                >
-                  {project.reflection}
-                </p>
-              </blockquote>
-            </SlideUp>
-
+          {/* NEXT PROJECT CARD */}
+          <section className="flex flex-col gap-xl">
             <ScrollReveal variant="card" delay={0.08}>
               <button
                 type="button"
