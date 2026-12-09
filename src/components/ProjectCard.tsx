@@ -23,21 +23,21 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
   const fitClass = project.imageFit === 'contain' ? 'object-contain p-sm' : 'object-cover';
 
   return (
-    <div className="relative group">
+    <div className="relative group pr-2.5 pb-2.5 sm:pr-3 sm:pb-3">
       {/* Stacked Offset Paper Layers — subtle editorial spread on hover */}
       <div
-        className={`absolute inset-0 translate-x-md translate-y-md ${backLayer} border-2 border-ink rounded-card transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[20px] group-hover:translate-y-[20px]`}
+        className={`absolute inset-0 right-2.5 bottom-2.5 sm:right-3 sm:bottom-3 translate-x-2.5 translate-y-2.5 sm:translate-x-md sm:translate-y-md ${backLayer} border-2 border-ink rounded-card transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-3.5 group-hover:translate-y-3.5 sm:group-hover:translate-x-[20px] sm:group-hover:translate-y-[20px]`}
         aria-hidden="true"
       />
       <div
-        className={`absolute inset-0 translate-x-sm translate-y-sm ${frontLayer} border-2 border-ink rounded-card transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-[12px] group-hover:translate-y-[12px]`}
+        className={`absolute inset-0 right-2.5 bottom-2.5 sm:right-3 sm:bottom-3 translate-x-1.5 translate-y-1.5 sm:translate-x-sm sm:translate-y-sm ${frontLayer} border-2 border-ink rounded-card transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-2.5 group-hover:translate-y-2.5 sm:group-hover:translate-x-[12px] sm:group-hover:translate-y-[12px]`}
         aria-hidden="true"
       />
 
-      {/* Peeking Drifter Hover Reaction */}
+      {/* Peeking Drifter Hover / Focus Reaction */}
       {showHoverReaction && (
         <div
-          className="absolute -top-lg -right-sm z-30 flex items-center gap-xs opacity-0 translate-y-2 scale-95 pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100"
+          className="hidden sm:flex absolute -top-lg right-0 z-30 items-center gap-xs opacity-0 translate-y-2 scale-95 pointer-events-none transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:opacity-100 group-hover:translate-y-0 group-hover:scale-100 group-focus-within:opacity-100 group-focus-within:translate-y-0 group-focus-within:scale-100"
           aria-hidden="true"
         >
           <div className="bg-surface-card border-2 border-ink rounded-full px-sm py-xs shadow-hard-sm">

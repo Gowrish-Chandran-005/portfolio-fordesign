@@ -44,7 +44,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ forceReducedMotion = f
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-md md:px-3xl pt-xl md:pt-2xl pb-2xl md:pb-3xl overflow-x-hidden">
+    <div className="max-w-7xl mx-auto px-md sm:px-lg md:px-xl lg:px-3xl pt-lg sm:pt-xl md:pt-2xl pb-xl sm:pb-2xl md:pb-3xl overflow-x-hidden">
       <section className="mb-xl md:mb-2xl max-w-[768px]">
         <ScrollReveal variant="heading" immediate>
           <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase mb-md">
@@ -58,15 +58,15 @@ export const ContactPage: React.FC<ContactPageProps> = ({ forceReducedMotion = f
         </ScrollReveal>
       </section>
 
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-start mb-2xl md:mb-3xl">
+      <section className="grid grid-cols-1 md:grid-cols-12 gap-xl lg:gap-2xl items-start mb-2xl md:mb-3xl">
         {/* Left: Cowboy Pointing Toward Contact Card */}
         <ScaleReveal
           kind="illustration"
           delay={0.12}
           immediate
-          className="lg:col-span-4 flex flex-col items-center"
+          className="md:col-span-5 lg:col-span-4 flex flex-col items-center"
         >
-          <div className="bg-blob-peach border-2 border-ink rounded-card p-lg w-full flex flex-col items-center">
+          <div className="bg-blob-peach border-2 border-ink rounded-card p-md sm:p-lg w-full flex flex-col items-center">
             <div className="self-end bg-surface-card border-2 border-ink rounded-full px-md py-xs shadow-hard-sm mb-sm">
               <span className="font-caption italic text-accent-serif text-ink">
                 {submitted ? '"Sent on its way!"' : '"Right this way."'}
@@ -75,7 +75,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ forceReducedMotion = f
             <ResilientImage
               src={DRIFTER_IMAGES.pointing}
               alt="The Drifter pointing toward the contact card"
-              className={`w-56 h-72 md:w-64 md:h-80 object-contain mix-blend-multiply ${
+              className={`w-44 h-56 sm:w-52 sm:h-64 lg:w-64 lg:h-80 object-contain mix-blend-multiply ${
                 forceReducedMotion ? '' : 'animate-drifter-idle'
               }`}
             />
@@ -83,17 +83,17 @@ export const ContactPage: React.FC<ContactPageProps> = ({ forceReducedMotion = f
         </ScaleReveal>
 
         {/* Right: Stacked-Paper Contact Card + Message Form */}
-        <ScrollReveal variant="card" delay={0.16} immediate className="lg:col-span-8 relative">
+        <ScrollReveal variant="card" delay={0.16} immediate className="md:col-span-7 lg:col-span-8 relative sm:pr-3 sm:pb-3">
           <div
-            className="hidden sm:block absolute inset-0 translate-x-md translate-y-md bg-blob-rose border-2 border-ink rounded-card"
+            className="hidden sm:block absolute inset-0 right-3 bottom-3 translate-x-md translate-y-md bg-blob-rose border-2 border-ink rounded-card"
             aria-hidden="true"
           />
           <div
-            className="hidden sm:block absolute inset-0 translate-x-sm translate-y-sm bg-blob-sand border-2 border-ink rounded-card"
+            className="hidden sm:block absolute inset-0 right-3 bottom-3 translate-x-sm translate-y-sm bg-blob-sand border-2 border-ink rounded-card"
             aria-hidden="true"
           />
 
-          <div className="relative bg-surface-card paper-dots border-2 border-ink rounded-card p-lg md:p-2xl flex flex-col gap-xl">
+          <div className="relative bg-surface-card paper-dots border-2 border-ink rounded-card p-md sm:p-lg lg:p-2xl flex flex-col gap-xl">
             {/* Large Link Rows */}
             <StaggerContainer
               immediate
@@ -111,7 +111,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ forceReducedMotion = f
                     <span className="font-label text-label-sm uppercase text-primary block">
                       Email {copiedEmail ? '— Copied to clipboard!' : ''}
                     </span>
-                    <span className="font-headline text-headline-sm text-ink group-hover:text-primary transition-colors break-all sm:break-normal">
+                    <span className="font-headline text-base sm:text-headline-sm text-ink group-hover:text-primary transition-colors break-all sm:break-words">
                       gowrishananthi@gmail.com
                     </span>
                   </div>
@@ -134,7 +134,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ forceReducedMotion = f
                     <span className="font-label text-label-sm uppercase text-primary block">
                       LinkedIn
                     </span>
-                    <span className="font-headline text-headline-sm text-ink group-hover:text-primary transition-colors break-all sm:break-normal">
+                    <span className="font-headline text-base sm:text-headline-sm text-ink group-hover:text-primary transition-colors break-all sm:break-words">
                       /in/gowrish-chandran-s-16bb64328
                     </span>
                   </div>
@@ -155,7 +155,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ forceReducedMotion = f
                     <span className="font-label text-label-sm uppercase text-primary block">
                       Instagram
                     </span>
-                    <span className="font-headline text-headline-sm text-ink group-hover:text-primary transition-colors break-words">
+                    <span className="font-headline text-base sm:text-headline-sm text-ink group-hover:text-primary transition-colors break-words">
                       @dark_passenger.103
                     </span>
                   </div>
@@ -175,7 +175,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({ forceReducedMotion = f
                     <span className="font-label text-label-sm uppercase text-primary block">
                       Curriculum Vitae
                     </span>
-                    <span className="font-headline text-headline-sm text-ink group-hover:text-primary transition-colors">
+                    <span className="font-headline text-base sm:text-headline-sm text-ink group-hover:text-primary transition-colors">
                       Resume (2026 Edition)
                     </span>
                   </div>

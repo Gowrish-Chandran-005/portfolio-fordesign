@@ -24,7 +24,7 @@ export const AboutPage: React.FC = () => {
   const reducedMotion = useAppReducedMotion();
 
   return (
-    <div className="max-w-7xl mx-auto px-md md:px-3xl pt-xl md:pt-2xl pb-2xl md:pb-3xl flex flex-col gap-2xl md:gap-3xl">
+    <div className="max-w-7xl mx-auto px-md sm:px-lg md:px-xl lg:px-3xl pt-lg sm:pt-xl md:pt-2xl pb-xl sm:pb-2xl md:pb-3xl flex flex-col gap-xl sm:gap-2xl lg:gap-3xl">
       {/* 1. HERO / INTRODUCTION */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-center">
         {/* Left: Existing Drifter Sitting on Crate */}
@@ -33,8 +33,8 @@ export const AboutPage: React.FC = () => {
           immediate
           className="lg:col-span-5 relative flex justify-center"
         >
-          <div className="bg-blob-rose border-2 border-ink blob-shape-1 p-lg md:p-xl w-full max-w-[448px] flex flex-col items-center">
-            <div className="self-end -mt-lg md:-mt-xl -mr-sm md:-mr-md bg-surface-card border-2 border-ink rounded-full px-md py-sm shadow-hard-sm">
+          <div className="bg-blob-rose border-2 border-ink blob-shape-1 p-md sm:p-lg md:p-xl w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[448px] flex flex-col items-center">
+            <div className="self-end -mt-md sm:-mt-lg md:-mt-xl mr-0 sm:-mr-md bg-surface-card border-2 border-ink rounded-full px-md py-sm shadow-hard-sm">
               <p className="font-accent italic text-accent-serif text-ink">
                 &ldquo;Pleased to meet ya.&rdquo;
               </p>
@@ -42,7 +42,7 @@ export const AboutPage: React.FC = () => {
             <ResilientImage
               src={DRIFTER_IMAGES.crate}
               alt="The Drifter sitting relaxed on a wooden crate"
-              className={`w-64 h-64 md:w-80 md:h-80 object-contain mix-blend-multiply ${
+              className={`w-52 h-52 sm:w-64 sm:h-64 md:w-72 md:h-72 lg:w-80 lg:h-80 object-contain mix-blend-multiply ${
                 reducedMotion ? '' : 'animate-drifter-idle'
               }`}
             />
@@ -80,8 +80,8 @@ export const AboutPage: React.FC = () => {
       </section>
 
       {/* 2. SKILLS & SOFTWARE (TYPOGRAPHY-LED) + 4. CREATIVE INTERESTS */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-xl">
-        <ScrollReveal variant="card" className="lg:col-span-7">
+      <section className="grid grid-cols-1 md:grid-cols-12 gap-xl">
+        <ScrollReveal variant="card" className="md:col-span-6 lg:col-span-7">
           <div className="bg-surface-card paper-dots border-2 border-ink rounded-card p-lg md:p-xl flex flex-col gap-lg h-full">
             <div className="flex items-baseline justify-between gap-md">
               <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
@@ -112,7 +112,7 @@ export const AboutPage: React.FC = () => {
           </div>
         </ScrollReveal>
 
-        <ScrollReveal variant="card" delay={0.1} className="lg:col-span-5">
+        <ScrollReveal variant="card" delay={0.1} className="md:col-span-6 lg:col-span-5">
           <div className="bg-blob-sand border-2 border-ink rounded-card p-lg md:p-xl flex flex-col gap-lg h-full">
             <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
               Creative Interests

@@ -28,7 +28,7 @@ export const CharacterSheetPage: React.FC<CharacterSheetPageProps> = ({
   const [activeBubbleIdx, setActiveBubbleIdx] = useState(0);
 
   return (
-    <div className="max-w-7xl mx-auto px-md md:px-3xl pt-xl md:pt-2xl pb-3xl flex flex-col gap-2xl md:gap-3xl">
+    <div className="max-w-7xl mx-auto px-md sm:px-lg md:px-xl lg:px-3xl pt-lg sm:pt-xl md:pt-2xl pb-2xl md:pb-3xl flex flex-col gap-xl sm:gap-2xl md:gap-3xl">
       {/* HEADER */}
       <ScrollReveal
         variant="heading"

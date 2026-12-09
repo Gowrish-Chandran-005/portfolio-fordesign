@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { DRIFTER_IMAGES } from '../data/portfolioData';
 import { ResilientImage } from './ResilientImage';
 
@@ -24,6 +24,20 @@ export const Navbar: React.FC<NavbarProps> = ({
   mobileMenuOpen,
   setMobileMenuOpen,
 }) => {
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [mobileMenuOpen, setMobileMenuOpen]);
+
   const isActive = (id: PageRoute) => {
     if (id === 'work' && currentRoute === 'project') return true;
     return currentRoute === id;
@@ -31,10 +45,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <>
-      <header className="sticky top-md md:top-lg z-40 px-md md:px-3xl">
+      <header className="sticky top-sm sm:top-md lg:top-lg z-40 px-md sm:px-lg md:px-xl lg:px-3xl">
         <nav
           aria-label="Primary"
-          className="max-w-7xl mx-auto bg-surface-card border-2 border-ink rounded-full px-md md:px-xl py-sm shadow-nav flex items-center justify-between gap-lg"
+          className="max-w-7xl mx-auto bg-surface-card border-2 border-ink rounded-full px-md md:px-lg lg:px-xl py-sm shadow-nav flex items-center justify-between gap-md lg:gap-lg"
         >
           <a
             href="#home"
@@ -59,7 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <span>WRISH</span>
           </a>
 
-          <ul className="hidden md:flex items-center gap-xl">
+          <ul className="hidden md:flex items-center gap-lg lg:gap-xl">
             {NAV_ITEMS.map((item) => {
               const active = isActive(item.id);
               return (
@@ -107,7 +121,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('contact')}
-              className="hidden md:inline-flex items-center justify-center gap-sm bg-primary text-on-primary border-2 border-ink rounded px-lg py-sm shadow-hard uppercase font-label text-label-lg btn-tactile cursor-pointer whitespace-nowrap shrink-0"
+              className="hidden md:inline-flex items-center justify-center gap-sm bg-primary text-on-primary border-2 border-ink rounded px-md lg:px-lg py-sm shadow-hard uppercase font-label text-label-lg btn-tactile cursor-pointer whitespace-nowrap shrink-0"
             >
               <span>Let&apos;s Talk</span>
             </button>
@@ -131,7 +145,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation"
-          className="fixed inset-0 z-50 bg-surface p-lg flex flex-col justify-between md:hidden"
+          className="fixed inset-0 z-50 bg-surface p-md sm:p-lg flex flex-col justify-between gap-lg overflow-y-auto md:hidden"
         >
           <div className="flex items-center justify-between">
             <span className="font-display text-display-md-mobile text-ink">GOWRISH</span>

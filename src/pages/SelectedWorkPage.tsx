@@ -42,28 +42,28 @@ export const SelectedWorkPage: React.FC<SelectedWorkPageProps> = ({
   };
 
   const getHeightClass = (span: 'wide' | 'tall' | 'square') => {
-    if (span === 'tall') return 'h-80 md:h-[420px]';
-    if (span === 'wide') return 'h-80 md:h-[400px]';
-    return 'h-80';
+    if (span === 'tall') return 'h-72 sm:h-80 md:h-[400px] lg:h-[420px]';
+    if (span === 'wide') return 'h-72 sm:h-80 md:h-[380px] lg:h-[400px]';
+    return 'h-72 sm:h-80';
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-md md:px-3xl pt-xl md:pt-2xl pb-2xl md:pb-3xl">
+    <div className="max-w-7xl mx-auto px-md sm:px-lg md:px-xl lg:px-3xl pt-lg sm:pt-xl md:pt-2xl pb-xl sm:pb-2xl md:pb-3xl">
       {/* HEADER WITH GHOST "WORK" & COWBOY POINTING AT LEFT */}
       <section className="relative mb-xl md:mb-2xl grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl items-end">
         <ScaleReveal
           kind="illustration"
           immediate
-          className="lg:col-span-4 flex items-end gap-md order-2 lg:order-1"
+          className="lg:col-span-4 flex flex-wrap sm:flex-nowrap items-end gap-sm sm:gap-md order-2 lg:order-1"
         >
           <ResilientImage
             src={DRIFTER_IMAGES.pointing}
             alt="The Drifter pointing toward the work grid"
-            className={`w-32 h-40 md:w-44 md:h-56 object-contain mix-blend-multiply ${
+            className={`w-28 h-36 sm:w-32 sm:h-40 md:w-44 md:h-56 object-contain mix-blend-multiply shrink-0 ${
               forceReducedMotion ? '' : 'animate-drifter-idle'
             }`}
           />
-          <div className="bg-surface-card border-2 border-ink rounded-full px-md py-sm shadow-hard-sm mb-lg md:mb-2xl -ml-lg">
+          <div className="bg-surface-card border-2 border-ink rounded-full px-md py-sm shadow-hard-sm mb-sm sm:mb-lg md:mb-2xl -ml-2 sm:-ml-4 md:-ml-lg max-w-full">
             <p className="font-accent italic text-accent-serif text-ink">
               &ldquo;Take a look around.&rdquo;
             </p>
@@ -110,7 +110,7 @@ export const SelectedWorkPage: React.FC<SelectedWorkPageProps> = ({
               </StaggerItem>
             );
           })}
-          <StaggerItem variant="fadeIn" className="ml-auto">
+          <StaggerItem variant="fadeIn" className="w-full sm:w-auto sm:ml-auto pt-xs sm:pt-0">
             <span className="font-caption italic text-caption text-on-surface-variant tabular-nums">
               Showing {filteredProjects.length}{' '}
               {filteredProjects.length === 1 ? 'project' : 'projects'}

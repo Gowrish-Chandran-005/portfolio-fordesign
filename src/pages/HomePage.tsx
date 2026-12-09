@@ -40,7 +40,7 @@ export const HomePage: React.FC<HomePageProps> = ({
   return (
     <div className="overflow-x-hidden">
       {/* HERO SECTION */}
-      <section className="relative max-w-7xl mx-auto px-md md:px-3xl pt-xl md:pt-3xl pb-2xl md:pb-3xl">
+      <section className="relative max-w-7xl mx-auto px-md sm:px-lg md:px-xl lg:px-3xl pt-lg sm:pt-xl lg:pt-3xl pb-xl sm:pb-2xl lg:pb-3xl">
         {/* Subtle background rose blob */}
         <div
           className="hidden md:block absolute -left-2xl top-2xl w-80 h-80 bg-blob-rose opacity-60 blob-shape-2 -z-10"
@@ -77,13 +77,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
             </ScrollReveal>
 
-            {/* Mobile Centered Cowboy Blob */}
+            {/* Mobile & Tablet Centered Cowboy Blob */}
             <ScaleReveal kind="illustration" delay={0.15} immediate className="lg:hidden flex justify-center py-xs">
               <div
                 onClick={() => setDrifterHovered((v) => !v)}
-                className="relative bg-blob-peach border-2 border-ink blob-shape-1 p-md w-52 flex flex-col items-center cursor-pointer"
+                className="relative bg-blob-peach border-2 border-ink blob-shape-1 p-md sm:p-lg w-52 sm:w-64 md:w-72 flex flex-col items-center cursor-pointer"
               >
-                <div className="bg-surface-card border-2 border-ink rounded-full px-sm py-xs shadow-hard-sm -mt-md mb-xs">
+                <div className="bg-surface-card border-2 border-ink rounded-full px-sm py-xs shadow-hard-sm -mt-md mb-xs text-center">
                   <span className="font-caption italic text-caption text-ink">
                     {drifterHovered ? '"Tip o\' the hat, partner."' : '"Well, look who\'s here."'}
                   </span>
@@ -91,7 +91,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <ResilientImage
                   src={DRIFTER_IMAGES.signboard}
                   alt="The Drifter leaning on PORTFOLIO '26 signboard"
-                  className={`w-36 h-44 object-contain mix-blend-multiply ${
+                  className={`w-36 h-44 sm:w-44 sm:h-56 md:w-52 md:h-64 object-contain mix-blend-multiply ${
                     forceReducedMotion ? '' : 'animate-drifter-idle'
                   }`}
                 />
@@ -204,7 +204,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </FadeIn>
 
       {/* FEATURED WORK SECTION */}
-      <section id="featured-work" className="relative max-w-7xl mx-auto px-md md:px-3xl py-2xl md:py-section">
+      <section id="featured-work" className="relative max-w-7xl mx-auto px-md sm:px-lg md:px-xl lg:px-3xl py-xl sm:py-2xl lg:py-section">
         <div className="relative mb-xl md:mb-2xl">
           <ScrollReveal variant="heading">
             <span
@@ -232,36 +232,36 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        {/* 3 Large Stacked-Paper Project Cards — each with its own independent reveal & stagger */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        {/* 3 Large Stacked-Paper Project Cards — 1 col mobile, balanced 2-col tablet, 3-col desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-xl items-start">
           {featuredProjects[0] && (
-            <ScrollReveal variant="card" delay={0} className="lg:col-span-4">
+            <ScrollReveal variant="card" delay={0} className="md:col-span-1 lg:col-span-4">
               <ProjectCard
                 project={featuredProjects[0]}
                 onSelect={onSelectProject}
-                imageHeightClass="h-80 lg:h-[400px]"
+                imageHeightClass="h-72 sm:h-80 lg:h-[400px]"
                 labelOverride={featuredProjects[0].homeLabel}
               />
             </ScrollReveal>
           )}
 
           {featuredProjects[1] && (
-            <ScrollReveal variant="card" delay={0.1} className="lg:col-span-4 lg:mt-xl">
+            <ScrollReveal variant="card" delay={0.1} className="md:col-span-1 lg:col-span-4 lg:mt-xl">
               <ProjectCard
                 project={featuredProjects[1]}
                 onSelect={onSelectProject}
-                imageHeightClass="h-80 lg:h-[380px]"
+                imageHeightClass="h-72 sm:h-80 lg:h-[380px]"
                 labelOverride={featuredProjects[1].homeLabel}
               />
             </ScrollReveal>
           )}
 
           {featuredProjects[2] && (
-            <ScrollReveal variant="card" delay={0.2} className="lg:col-span-4">
+            <ScrollReveal variant="card" delay={0.2} className="md:col-span-2 md:max-w-[calc(50%-16px)] md:mx-auto md:w-full lg:max-w-none lg:col-span-4">
               <ProjectCard
                 project={featuredProjects[2]}
                 onSelect={onSelectProject}
-                imageHeightClass="h-80 lg:h-[360px]"
+                imageHeightClass="h-72 sm:h-80 lg:h-[360px]"
                 labelOverride={featuredProjects[2].homeLabel}
               />
             </ScrollReveal>
@@ -301,7 +301,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* CLOSING CTA BAND */}
-      <section className="max-w-7xl mx-auto px-md md:px-3xl pb-2xl md:pb-3xl">
+      <section className="max-w-7xl mx-auto px-md sm:px-lg md:px-xl lg:px-3xl pb-xl sm:pb-2xl lg:pb-3xl">
         <SlideUp>
           <div className="relative bg-blob-sand border-2 border-ink rounded-card p-lg md:p-2xl grid grid-cols-1 lg:grid-cols-12 gap-lg lg:gap-xl items-center">
             <div className="lg:col-span-7 flex flex-col gap-md">

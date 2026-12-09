@@ -249,12 +249,12 @@ export const DrifterScrollCompanion: React.FC<DrifterScrollCompanionProps> = ({
       initial={reducedMotion ? false : { opacity: 0, y: 18, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 0.55, delay: 0.25, ease: EDITORIAL_EASE }}
-      className="fixed bottom-4 right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end gap-xs pointer-events-none select-none"
+      className="fixed bottom-3 right-3 sm:bottom-4 sm:right-4 md:bottom-6 md:right-6 z-40 flex flex-col items-end gap-xs pointer-events-none select-none"
     >
       {/* Speech Bubble */}
       <div
         key={`${currentRoute}-${stage.id}-${isHovered ? 'hover' : 'base'}`}
-        className={`pointer-events-auto bg-surface-card border-2 border-ink rounded-full px-md py-xs shadow-hard-sm max-w-[230px] transition-all duration-200 ${
+        className={`hidden sm:block pointer-events-auto bg-surface-card border-2 border-ink rounded-full px-md py-xs shadow-hard-sm max-w-[200px] md:max-w-[230px] transition-all duration-200 ${
           reducedMotion ? '' : 'animate-bubble-pop'
         } ${isHovered ? '-translate-y-0.5 shadow-hard' : ''}`}
       >
@@ -269,7 +269,7 @@ export const DrifterScrollCompanion: React.FC<DrifterScrollCompanionProps> = ({
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        {/* Minimize button on hover/focus */}
+        {/* Minimize button (visible on touch/mobile and on hover/focus on desktop) */}
         <button
           type="button"
           onClick={(e) => {
@@ -278,7 +278,7 @@ export const DrifterScrollCompanion: React.FC<DrifterScrollCompanionProps> = ({
           }}
           aria-label="Minimize The Drifter"
           title="Minimize"
-          className="absolute -top-2 -left-2 z-20 w-7 h-7 rounded-full bg-surface-card border-2 border-ink text-ink inline-flex items-center justify-center shadow-hard-sm opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-150 hover:bg-primary hover:text-on-primary cursor-pointer"
+          className="absolute -top-2 -left-2 z-20 w-7 h-7 rounded-full bg-surface-card border-2 border-ink text-ink inline-flex items-center justify-center shadow-hard-sm opacity-90 lg:opacity-0 lg:group-hover:opacity-100 focus-visible:opacity-100 transition-all duration-150 hover:bg-primary hover:text-on-primary cursor-pointer"
         >
           <span className="material-symbols-outlined text-sm">close</span>
         </button>
@@ -286,7 +286,7 @@ export const DrifterScrollCompanion: React.FC<DrifterScrollCompanionProps> = ({
         {/* Scroll Depth Badge */}
         <div
           aria-hidden="true"
-          className="absolute -bottom-1 -left-3 z-20 bg-surface-card border-2 border-ink rounded-full px-sm py-0.5 shadow-hard-sm transition-transform duration-200 group-hover:scale-105"
+          className="absolute -bottom-1 -left-2 sm:-left-3 z-20 bg-surface-card border-2 border-ink rounded-full px-1.5 sm:px-sm py-0.5 shadow-hard-sm transition-transform duration-200 group-hover:scale-105"
         >
           <span className="font-label text-[10px] uppercase text-primary tabular-nums block leading-tight">
             {Math.round(scrollProgress * 100)}%
@@ -301,11 +301,11 @@ export const DrifterScrollCompanion: React.FC<DrifterScrollCompanionProps> = ({
               ? 'Scroll back to top'
               : 'Open The Drifter Pose & Motion Sheet'
           }
-          className={`relative w-24 h-24 md:w-28 md:h-28 rounded-full border-2 border-ink ${stage.bgClass} shadow-hard flex items-center justify-center overflow-visible cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:shadow-hard-lg active:translate-y-0 active:shadow-hard-sm ${dynamicScrollTransform}`}
+          className={`relative w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 lg:w-28 lg:h-28 rounded-full border-2 border-ink ${stage.bgClass} shadow-hard flex items-center justify-center overflow-visible cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1 group-hover:shadow-hard-lg active:translate-y-0 active:shadow-hard-sm ${dynamicScrollTransform}`}
         >
           {/* Circular Scroll Progress Ring */}
           <svg
-            className="absolute -inset-1.5 w-[calc(100%+12px)] h-[calc(100%+12px)] -rotate-90 pointer-events-none"
+            className="absolute -inset-1 sm:-inset-1.5 w-[calc(100%+8px)] h-[calc(100%+8px)] sm:w-[calc(100%+12px)] sm:h-[calc(100%+12px)] -rotate-90 pointer-events-none"
             viewBox="0 0 100 100"
             aria-hidden="true"
           >
@@ -332,12 +332,12 @@ export const DrifterScrollCompanion: React.FC<DrifterScrollCompanionProps> = ({
           </svg>
 
           {/* Character Image with Smooth Scroll-Stage Transition */}
-          <div className="w-20 h-20 md:w-24 md:h-24 rounded-full overflow-hidden flex items-center justify-center">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 md:w-20 md:h-20 lg:w-24 lg:h-24 rounded-full overflow-hidden flex items-center justify-center">
             <ResilientImage
               key={`${currentRoute}-${stage.id}`}
               src={stage.image}
               alt={`The Drifter — ${stage.label}`}
-              className={`w-20 h-24 md:w-24 md:h-28 object-contain mix-blend-multiply transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`w-14 h-16 sm:w-16 sm:h-20 md:w-20 md:h-24 lg:w-24 lg:h-28 object-contain mix-blend-multiply transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 reducedMotion
                   ? ''
                   : isHovered

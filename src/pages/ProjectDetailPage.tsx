@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { DRIFTER_IMAGES, PROJECTS, ProjectItem } from '../data/portfolioData';
 import { STAGGER_TIMING } from '../components/motion/motionConfig';
 import {
@@ -39,20 +39,37 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
   const [activeSection, setActiveSection] = useState<string>('overview');
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null);
+  const touchStartXRef = useRef<number | null>(null);
 
   const currentIdx = PROJECTS.findIndex((p) => p.slug === project.slug);
   const nextProject = PROJECTS[(currentIdx + 1) % PROJECTS.length];
   const coverSrc = project.coverImage || project.image;
 
+  const lightboxIndex = lightboxImage
+    ? project.galleryImages.findIndex((item) => item.src === lightboxImage.src)
+    : -1;
+
+  const stepLightbox = (delta: number) => {
+    if (project.galleryImages.length <= 1 || lightboxIndex === -1) return;
+    const nextIdx =
+      (lightboxIndex + delta + project.galleryImages.length) % project.galleryImages.length;
+    const nextItem = project.galleryImages[nextIdx];
+    setLightboxImage({ src: nextItem.src, alt: nextItem.alt });
+  };
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setLightboxImage(null);
+      } else if (e.key === 'ArrowRight' && lightboxImage) {
+        stepLightbox(1);
+      } else if (e.key === 'ArrowLeft' && lightboxImage) {
+        stepLightbox(-1);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [lightboxImage, lightboxIndex]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -97,14 +114,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
       : project.galleryImages;
 
   return (
-    <div className="max-w-7xl mx-auto px-md md:px-3xl pt-xl md:pt-2xl pb-2xl md:pb-3xl">
+    <div className="max-w-7xl mx-auto px-md sm:px-lg md:px-xl lg:px-3xl pt-lg sm:pt-xl md:pt-2xl pb-xl sm:pb-2xl md:pb-3xl">
       {/* HERO COVER + TITLE + META ROW */}
-      <section className="mb-2xl md:mb-3xl">
-        <FadeIn immediate className="mb-lg flex flex-wrap items-center justify-between gap-md">
+      <section className="mb-xl sm:mb-2xl md:mb-3xl">
+        <FadeIn immediate className="mb-lg flex flex-wrap items-center justify-between gap-sm sm:gap-md">
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center gap-xs font-label text-label-lg uppercase text-ink hover:text-primary transition-colors cursor-pointer"
+            className="min-h-11 inline-flex items-center gap-xs font-label text-label-lg uppercase text-ink hover:text-primary transition-colors cursor-pointer"
           >
             <span className="material-symbols-outlined">arrow_back</span> Back to Selected Work
           </button>
@@ -124,14 +141,14 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           immediate
           stagger={STAGGER_TIMING.tight}
           delayChildren={0.1}
-          className="grid grid-cols-2 md:grid-cols-4 gap-lg border-y-2 border-ink py-md mb-xl"
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-md sm:gap-lg border-y-2 border-ink py-md mb-xl"
         >
           <StaggerItem variant="paragraph">
             <span className="font-label text-label-sm uppercase text-on-surface-variant block">
               Role
             </span>
             <span
-              className={`font-headline text-headline-sm ${
+              className={`font-headline text-body-lg sm:text-headline-sm font-bold break-words ${
                 isPlaceholderText(project.role)
                   ? 'italic text-on-surface-variant'
                   : 'text-on-surface'
@@ -145,7 +162,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               Tools
             </span>
             <span
-              className={`font-headline text-headline-sm ${
+              className={`font-headline text-body-lg sm:text-headline-sm font-bold break-words ${
                 isPlaceholderText(project.tools)
                   ? 'italic text-on-surface-variant'
                   : 'text-on-surface'
@@ -159,7 +176,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               Year
             </span>
             <span
-              className={`font-headline text-headline-sm tabular-nums ${
+              className={`font-headline text-body-lg sm:text-headline-sm font-bold tabular-nums ${
                 project.year ? 'text-on-surface' : 'italic text-on-surface-variant'
               }`}
             >
@@ -171,7 +188,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               Timeline / Scope
             </span>
             <span
-              className={`font-headline text-headline-sm tabular-nums ${
+              className={`font-headline text-body-lg sm:text-headline-sm font-bold tabular-nums break-words ${
                 isPlaceholderText(project.duration)
                   ? 'italic text-on-surface-variant'
                   : 'text-on-surface'
@@ -185,20 +202,29 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         {/* Project Cover Artwork (Uncropped) */}
         <ScaleReveal kind="artwork" delay={0.14} immediate>
           <div
+            role={coverSrc ? 'button' : undefined}
+            tabIndex={coverSrc ? 0 : undefined}
+            aria-label={coverSrc ? `Inspect ${project.title} cover artwork` : undefined}
             onClick={() =>
               coverSrc &&
               setLightboxImage({ src: coverSrc, alt: project.imageAlt })
             }
+            onKeyDown={(e) => {
+              if (coverSrc && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                setLightboxImage({ src: coverSrc, alt: project.imageAlt });
+              }
+            }}
             className={`overflow-hidden rounded-card border-2 border-ink shadow-hard bg-blob-sand relative group ${
               coverSrc ? 'cursor-zoom-in' : ''
             }`}
           >
             <ProjectArtwork
               project={project}
-              className="w-full h-[380px] sm:h-[460px] md:h-[560px] object-contain p-md md:p-xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+              className="w-full h-[300px] sm:h-[440px] md:h-[520px] lg:h-[560px] object-contain p-sm sm:p-md md:p-xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
             />
             {coverSrc && (
-              <span className="absolute bottom-md right-md bg-surface-card text-ink border-2 border-ink rounded-full px-md py-xs shadow-hard-sm font-label text-label-sm uppercase opacity-0 group-hover:opacity-100 transition-opacity duration-200 inline-flex items-center gap-xs">
+              <span className="absolute bottom-sm right-sm sm:bottom-md sm:right-md bg-surface-card text-ink border-2 border-ink rounded-full px-sm sm:px-md py-xs shadow-hard-sm font-label text-label-sm uppercase opacity-90 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 transition-opacity duration-200 inline-flex items-center gap-xs">
                 <span className="material-symbols-outlined text-base">zoom_in</span> Inspect Artwork
               </span>
             )}
@@ -206,8 +232,32 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         </ScaleReveal>
       </section>
 
+      {/* MOBILE / TABLET CASE INDEX PILL RAIL */}
+      <nav
+        aria-label="Case study sections"
+        className="lg:hidden flex items-center gap-xs overflow-x-auto pb-sm mb-xl border-b-2 border-ink/15"
+      >
+        {CASE_SECTIONS.map((item) => {
+          const active = activeSection === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => scrollToSection(item.id)}
+              className={`px-md py-xs border-2 border-ink rounded-full font-label text-label-sm uppercase whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                active
+                  ? 'bg-primary text-on-primary shadow-hard-sm'
+                  : 'bg-surface-card text-ink hover:bg-primary-container'
+              }`}
+            >
+              {item.label}
+            </button>
+          );
+        })}
+      </nav>
+
       {/* TWO-COLUMN CASE STUDY LAYOUT WITH STICKY MINI PROGRESS */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-2xl items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-xl lg:gap-2xl items-start">
         {/* Sticky Progress Indicator */}
         <aside className="lg:col-span-3 sticky top-28 hidden lg:block">
           <FadeIn delay={0.15} className="bg-surface-card border-2 border-ink rounded-card p-lg">
@@ -363,26 +413,36 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               </span>
             </ScrollReveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-lg">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-lg">
               {additionalGallery.map((item, idx) => (
                 <ScaleReveal key={item.src} kind="artwork" delay={(idx % 4) * 0.07}>
                   <figure
+                    role="button"
+                    tabIndex={0}
+                    aria-label={`Open ${item.title} in lightbox`}
                     onClick={() =>
                       setLightboxImage({
                         src: item.src,
                         alt: item.alt,
                       })
                     }
-                    className="bg-surface-card border-2 border-ink rounded-card p-md cursor-zoom-in group h-full flex flex-col justify-between card-lift"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setLightboxImage({ src: item.src, alt: item.alt });
+                      }
+                    }}
+                    className="bg-surface-card border-2 border-ink rounded-card p-sm sm:p-md cursor-zoom-in group h-full flex flex-col justify-between card-lift"
                   >
                     <div
-                      className={`overflow-hidden rounded-md border-2 border-ink bg-surface flex items-center justify-center p-sm ${
+                      className={`overflow-hidden rounded-md border-2 border-ink bg-surface flex items-center justify-center p-xs sm:p-sm ${
                         item.aspect === 'portrait' ? 'aspect-[4/5]' : 'aspect-square'
                       }`}
                     >
                       <ResilientImage
                         src={item.src}
                         alt={item.alt}
+                        loading="lazy"
                         className="w-full h-full object-contain transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                       />
                     </div>
@@ -530,35 +590,73 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         </div>
       </div>
 
-      {/* LIGHTBOX MODAL */}
+      {/* LIGHTBOX MODAL (SWIPE & KEYBOARD ENABLED) */}
       {lightboxImage && (
         <div
           role="dialog"
           aria-modal="true"
           aria-label="Artwork Lightbox"
           onClick={() => setLightboxImage(null)}
-          className="fixed inset-0 z-50 bg-ink/85 p-md md:p-2xl flex items-center justify-center"
+          onTouchStart={(e) => {
+            touchStartXRef.current = e.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartXRef.current === null) return;
+            const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+            const diff = touchStartXRef.current - endX;
+            if (Math.abs(diff) > 45) {
+              stepLightbox(diff > 0 ? 1 : -1);
+            }
+            touchStartXRef.current = null;
+          }}
+          className="fixed inset-0 z-50 bg-ink/85 p-sm sm:p-md md:p-2xl flex items-center justify-center"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-4xl w-full bg-surface-card border-2 border-ink rounded-card p-md shadow-hard-lg"
+            className="relative max-w-4xl w-full bg-surface-card border-2 border-ink rounded-card p-sm sm:p-md shadow-hard-lg"
           >
             <button
               type="button"
               onClick={() => setLightboxImage(null)}
               aria-label="Close lightbox"
-              className="absolute -top-4 -right-4 w-11 h-11 bg-primary text-on-primary border-2 border-ink rounded-full shadow-hard-sm inline-flex items-center justify-center cursor-pointer"
+              className="absolute top-2 right-2 sm:-top-4 sm:-right-4 z-10 w-11 h-11 bg-primary text-on-primary border-2 border-ink rounded-full shadow-hard-sm inline-flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined">close</span>
             </button>
             <ResilientImage
               src={lightboxImage.src}
               alt={lightboxImage.alt}
-              className="w-full max-h-[75vh] object-contain rounded-md bg-blob-sand"
+              className="w-full max-h-[70vh] sm:max-h-[75vh] object-contain rounded-md bg-blob-sand"
             />
-            <p className="mt-sm font-caption italic text-caption text-on-surface-variant text-center">
-              {lightboxImage.alt}
-            </p>
+            <div className="mt-sm flex items-center justify-between gap-sm">
+              {project.galleryImages.length > 1 && lightboxIndex !== -1 ? (
+                <button
+                  type="button"
+                  onClick={() => stepLightbox(-1)}
+                  aria-label="Previous artwork"
+                  className="w-11 h-11 shrink-0 bg-surface border-2 border-ink rounded-full inline-flex items-center justify-center hover:bg-blob-peach cursor-pointer"
+                >
+                  <span className="material-symbols-outlined">chevron_left</span>
+                </button>
+              ) : (
+                <span />
+              )}
+              <p className="font-caption italic text-caption text-on-surface-variant text-center">
+                {lightboxImage.alt}
+              </p>
+              {project.galleryImages.length > 1 && lightboxIndex !== -1 ? (
+                <button
+                  type="button"
+                  onClick={() => stepLightbox(1)}
+                  aria-label="Next artwork"
+                  className="w-11 h-11 shrink-0 bg-surface border-2 border-ink rounded-full inline-flex items-center justify-center hover:bg-blob-peach cursor-pointer"
+                >
+                  <span className="material-symbols-outlined">chevron_right</span>
+                </button>
+              ) : (
+                <span />
+              )}
+            </div>
           </div>
         </div>
       )}

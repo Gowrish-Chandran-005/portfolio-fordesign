@@ -12,7 +12,7 @@ export const MarqueeRibbon: React.FC<MarqueeRibbonProps> = ({
   const phrase = 'GOWRISH ✦ POSTERS ✦ TYPE ✦ IDENTITY ✦ ILLUSTRATION ✦ ';
 
   return (
-    <div className={`relative overflow-hidden ${compact ? 'py-sm -mx-md my-md' : 'py-md -mx-md md:-mx-3xl my-lg'}`}>
+    <div className={`relative overflow-hidden ${compact ? 'py-sm -mx-md my-md' : 'py-md -mx-md sm:-mx-lg md:-mx-xl lg:-mx-3xl my-lg'}`}>
       <div
         className={`bg-secondary border-y-2 border-ink ${
           compact ? 'py-xs' : 'py-sm'

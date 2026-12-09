@@ -14,9 +14,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
       <ScrollReveal
         variant="fadeIn"
         amount={0.1}
-        className="max-w-7xl mx-auto px-md md:px-3xl py-xl flex flex-wrap items-center justify-between gap-lg"
+        className="max-w-7xl mx-auto px-md sm:px-lg md:px-xl lg:px-3xl py-xl flex flex-wrap items-center justify-between gap-md sm:gap-lg"
       >
-        <div className="flex items-center gap-lg">
+        <div className="flex items-center gap-md sm:gap-lg">
           <button
             type="button"
             onClick={() => onNavigate('home')}
@@ -29,7 +29,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </span>
         </div>
 
-        <nav aria-label="Footer" className="flex items-center gap-lg">
+        <nav aria-label="Footer" className="flex flex-wrap items-center gap-md sm:gap-lg">
           <a
             href="#home"
             onClick={(e) => {
@@ -72,13 +72,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </a>
         </nav>
 
-        <div className="flex items-center gap-md">
+        <div className="flex flex-wrap items-center gap-sm sm:gap-md">
           <a
             href="https://www.instagram.com/dark_passenger.103/"
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram (@dark_passenger.103)"
-            className="inline-flex items-center justify-center w-10 h-10 bg-surface border-2 border-ink rounded-full text-ink hover:bg-blob-peach chip-tactile"
+            className="inline-flex items-center justify-center w-11 h-11 bg-surface border-2 border-ink rounded-full text-ink hover:bg-blob-peach chip-tactile"
           >
             <span className="material-symbols-outlined">photo_camera</span>
           </a>
@@ -87,14 +87,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             target="_blank"
             rel="noreferrer"
             aria-label="LinkedIn (/in/gowrish-chandran-s-16bb64328)"
-            className="inline-flex items-center justify-center w-10 h-10 bg-surface border-2 border-ink rounded-full text-ink hover:bg-blob-peach chip-tactile"
+            className="inline-flex items-center justify-center w-11 h-11 bg-surface border-2 border-ink rounded-full text-ink hover:bg-blob-peach chip-tactile"
           >
             <span className="material-symbols-outlined">work</span>
           </a>
           <a
             href="mailto:gowrishananthi@gmail.com"
             aria-label="Email gowrishananthi@gmail.com"
-            className="inline-flex items-center justify-center w-10 h-10 bg-surface border-2 border-ink rounded-full text-ink hover:bg-blob-peach chip-tactile"
+            className="inline-flex items-center justify-center w-11 h-11 bg-surface border-2 border-ink rounded-full text-ink hover:bg-blob-peach chip-tactile"
           >
             <span className="material-symbols-outlined">mail</span>
           </a>
