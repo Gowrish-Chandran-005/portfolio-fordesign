@@ -117,7 +117,10 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             onClick={onBack}
             className="min-h-11 inline-flex items-center gap-xs font-label text-label-lg uppercase text-ink hover:text-primary transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined">arrow_back</span> Back to Selected Work
+            <span className="material-symbols-outlined">arrow_back</span>{' '}
+            {project.category === 'Social Media Creatives'
+              ? 'Back to Social Media Creatives'
+              : 'Back to Selected Work'}
           </button>
           <span className="font-caption italic text-caption text-on-surface-variant">
             {project.subtitleMeta}
@@ -266,6 +269,31 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                 {project.overview}
               </p>
             </ScrollReveal>
+
+            {(project.creativeBrief || project.objective) && (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-md pt-xs">
+                {project.creativeBrief && (
+                  <div className="bg-surface-card border-2 border-ink rounded-card p-md md:p-lg card-lift">
+                    <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                      Creative Direction
+                    </span>
+                    <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                      {project.creativeBrief}
+                    </p>
+                  </div>
+                )}
+                {project.objective && (
+                  <div className="bg-blob-sand border-2 border-ink rounded-card p-md md:p-lg card-lift">
+                    <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                      Design Approach
+                    </span>
+                    <p className="font-body text-body-md text-on-surface text-pretty">
+                      {project.objective}
+                    </p>
+                  </div>
+                )}
+              </div>
+            )}
           </section>
 
           {/* 02 MAIN ARTWORK */}

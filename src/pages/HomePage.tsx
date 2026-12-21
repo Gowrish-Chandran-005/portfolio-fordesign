@@ -1,5 +1,10 @@
 import React, { useState } from 'react';
-import { DRIFTER_IMAGES, PROJECTS, TOOLS_AND_SOFTWARE } from '../data/portfolioData';
+import {
+  DRIFTER_IMAGES,
+  PROJECTS,
+  ProjectCategory,
+  TOOLS_AND_SOFTWARE,
+} from '../data/portfolioData';
 import { MarqueeRibbon } from '../components/MarqueeRibbon';
 import {
   FadeIn,
@@ -17,17 +22,22 @@ import { ResilientImage } from '../components/ResilientImage';
 interface HomePageProps {
   onNavigate: (route: PageRoute) => void;
   onSelectProject: (slug: string) => void;
+  onOpenCategory: (category: ProjectCategory) => void;
   forceReducedMotion?: boolean;
 }
 
 export const HomePage: React.FC<HomePageProps> = ({
   onNavigate,
   onSelectProject,
+  onOpenCategory,
   forceReducedMotion = false,
 }) => {
   const [drifterHovered, setDrifterHovered] = useState(false);
 
   const featuredProjects = PROJECTS.filter((p) => p.featuredOnHome).slice(0, 3);
+  const socialMediaProjects = PROJECTS.filter(
+    (p) => p.category === 'Social Media Creatives'
+  );
   const homeTools = TOOLS_AND_SOFTWARE.filter((t) => t.featuredHome);
 
   const scrollToFeatured = () => {
@@ -267,6 +277,73 @@ export const HomePage: React.FC<HomePageProps> = ({
             </ScrollReveal>
           )}
         </div>
+
+        {/* SOCIAL MEDIA CREATIVES CATEGORY LANDING SECTION */}
+        <section
+          aria-labelledby="social-media-creatives-heading"
+          className="mt-2xl md:mt-3xl pt-2xl border-t-2 border-ink"
+        >
+          <div className="relative mb-xl md:mb-2xl">
+            <ScrollReveal variant="heading">
+              <span
+                className="font-display text-display-lg-mobile md:text-display-xl uppercase ghost-outline-mobile md:ghost-outline select-none pointer-events-none block leading-none"
+                aria-hidden="true"
+              >
+                CAMPAIGNS
+              </span>
+            </ScrollReveal>
+            <div className="-mt-md md:-mt-xl flex flex-wrap items-end justify-between gap-md">
+              <ScrollReveal variant="heading" delay={0.05}>
+                <h2
+                  id="social-media-creatives-heading"
+                  className="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase"
+                >
+                  Social Media <span className="text-primary">Creatives</span>
+                </h2>
+              </ScrollReveal>
+              <ScrollReveal variant="paragraph" delay={0.14}>
+                <button
+                  type="button"
+                  onClick={() => onOpenCategory('Social Media Creatives')}
+                  className="font-label text-label-lg uppercase text-ink underline decoration-2 underline-offset-4 hover:text-primary hover:underline-offset-8 transition-all duration-150 cursor-pointer"
+                >
+                  Open full category ({socialMediaProjects.length} campaigns) →
+                </button>
+              </ScrollReveal>
+            </div>
+            <ScrollReveal variant="paragraph" delay={0.1} className="mt-md">
+              <p className="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                Brand launches, product advertisements, multi-slide carousels, cultural festival identities, and conceptual concert visuals—art-directed for social feeds with distinct typography and colour systems.
+              </p>
+            </ScrollReveal>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-xl items-start">
+            {socialMediaProjects.map((project, idx) => (
+              <ScrollReveal
+                key={project.id}
+                variant="card"
+                delay={(idx % 3) * 0.08}
+                className={
+                  idx < 2
+                    ? 'md:col-span-1 lg:col-span-6'
+                    : 'md:col-span-1 lg:col-span-4'
+                }
+              >
+                <ProjectCard
+                  project={project}
+                  onSelect={onSelectProject}
+                  imageHeightClass={
+                    idx < 2
+                      ? 'h-72 sm:h-80 lg:h-[420px]'
+                      : 'h-72 sm:h-80 lg:h-[340px]'
+                  }
+                  labelOverride={project.homeLabel}
+                />
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
 
         {/* SKILLS & TOOLS STRIP */}
         <div className="mt-2xl md:mt-3xl pt-xl border-t-2 border-ink flex flex-wrap items-center justify-between gap-md">

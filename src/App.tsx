@@ -6,7 +6,7 @@ import { Footer } from './components/Footer';
 import { EDITORIAL_EASE, MOTION_DURATION } from './components/motion/motionConfig';
 import { MotionProvider } from './components/motion/ScrollReveal';
 import { Navbar, PageRoute } from './components/Navbar';
-import { PROJECTS } from './data/portfolioData';
+import { PROJECTS, ProjectCategory } from './data/portfolioData';
 import { AboutPage } from './pages/AboutPage';
 import { CharacterSheetPage } from './pages/CharacterSheetPage';
 import { ContactPage } from './pages/ContactPage';
@@ -14,10 +14,13 @@ import { HomePage } from './pages/HomePage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { SelectedWorkPage } from './pages/SelectedWorkPage';
 
-function parseHash(): { route: PageRoute; slug: string | null } {
+function parseHash(): { route: PageRoute; slug: string | null; category?: ProjectCategory } {
   const hash = window.location.hash.replace(/^#/, '');
   if (!hash || hash === 'home' || hash === 'top') return { route: 'home', slug: null };
-  if (hash === 'work') return { route: 'work', slug: null };
+  if (hash === 'work') return { route: 'work', slug: null, category: 'All' };
+  if (hash === 'work/social-media-creatives') {
+    return { route: 'work', slug: null, category: 'Social Media Creatives' };
+  }
   if (hash === 'about') return { route: 'about', slug: null };
   if (hash === 'contact') return { route: 'contact', slug: null };
   if (hash === 'drifter') return { route: 'drifter', slug: null };
@@ -26,7 +29,7 @@ function parseHash(): { route: PageRoute; slug: string | null } {
     if (PROJECTS.some((p) => p.slug === slug)) {
       return { route: 'project', slug };
     }
-    return { route: 'work', slug: null };
+    return { route: 'work', slug: null, category: 'All' };
   }
   return { route: 'home', slug: null };
 }
@@ -36,6 +39,9 @@ export default function App() {
   const [route, setRoute] = useState<PageRoute>(initial.route);
   const [selectedSlug, setSelectedSlug] = useState<string>(
     initial.slug || PROJECTS[0].slug
+  );
+  const [workCategory, setWorkCategory] = useState<ProjectCategory>(
+    initial.category || 'All'
   );
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [forceReducedMotion, setForceReducedMotion] = useState(() => {
@@ -50,6 +56,7 @@ export default function App() {
       const parsed = parseHash();
       setRoute(parsed.route);
       if (parsed.slug) setSelectedSlug(parsed.slug);
+      if (parsed.category) setWorkCategory(parsed.category);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', onHashChange);
@@ -58,6 +65,9 @@ export default function App() {
 
   const handleNavigate = useCallback(
     (nextRoute: PageRoute) => {
+      if (nextRoute === 'work') {
+        setWorkCategory('All');
+      }
       if (nextRoute === route && nextRoute !== 'project') {
         window.scrollTo({ top: 0, behavior: forceReducedMotion ? 'auto' : 'smooth' });
         return;
@@ -68,6 +78,14 @@ export default function App() {
     },
     [route, forceReducedMotion]
   );
+
+  const handleOpenCategory = useCallback((category: ProjectCategory) => {
+    setWorkCategory(category);
+    setRoute('work');
+    window.location.hash =
+      category === 'Social Media Creatives' ? 'work/social-media-creatives' : 'work';
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
 
   const handleSelectProject = useCallback((slug: string) => {
     setSelectedSlug(slug);
@@ -109,19 +127,26 @@ export default function App() {
               <HomePage
                 onNavigate={handleNavigate}
                 onSelectProject={handleSelectProject}
+                onOpenCategory={handleOpenCategory}
                 forceReducedMotion={forceReducedMotion}
               />
             )}
             {route === 'work' && (
               <SelectedWorkPage
                 onSelectProject={handleSelectProject}
+                selectedCategory={workCategory}
+                onCategoryChange={handleOpenCategory}
                 forceReducedMotion={forceReducedMotion}
               />
             )}
             {route === 'project' && (
               <ProjectDetailPage
                 project={activeProject}
-                onBack={() => handleNavigate('work')}
+                onBack={() =>
+                  activeProject.category === 'Social Media Creatives'
+                    ? handleOpenCategory('Social Media Creatives')
+                    : handleNavigate('work')
+                }
                 onSelectProject={handleSelectProject}
               />
             )}

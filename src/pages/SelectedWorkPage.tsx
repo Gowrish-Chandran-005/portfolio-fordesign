@@ -19,14 +19,20 @@ import { ResilientImage } from '../components/ResilientImage';
 
 interface SelectedWorkPageProps {
   onSelectProject: (slug: string) => void;
+  selectedCategory?: ProjectCategory;
+  onCategoryChange?: (category: ProjectCategory) => void;
   forceReducedMotion?: boolean;
 }
 
 export const SelectedWorkPage: React.FC<SelectedWorkPageProps> = ({
   onSelectProject,
+  selectedCategory: controlledCategory,
+  onCategoryChange,
   forceReducedMotion = false,
 }) => {
-  const [selectedCategory, setSelectedCategory] = useState<ProjectCategory>('All');
+  const [internalCategory, setInternalCategory] = useState<ProjectCategory>('All');
+  const selectedCategory = controlledCategory ?? internalCategory;
+  const setSelectedCategory = onCategoryChange ?? setInternalCategory;
 
   const filteredProjects = useMemo(() => {
     if (selectedCategory === 'All') return PROJECTS;
@@ -118,6 +124,41 @@ export const SelectedWorkPage: React.FC<SelectedWorkPageProps> = ({
           </StaggerItem>
         </StaggerContainer>
       </section>
+
+      {/* CATEGORY LANDING INTRO WHEN SOCIAL MEDIA CREATIVES IS SELECTED */}
+      {selectedCategory === 'Social Media Creatives' && (
+        <section className="mb-2xl bg-blob-sand border-2 border-ink rounded-card p-lg md:p-xl shadow-hard-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg items-center">
+            <div className="lg:col-span-8 flex flex-col gap-sm">
+              <span className="font-label text-label-sm uppercase text-primary">
+                Curated Category · 05 Campaigns · 16 Creatives
+              </span>
+              <h2 className="font-display text-display-md-mobile md:text-display-lg text-on-surface uppercase">
+                Social Media <span className="text-primary">Creatives</span>
+              </h2>
+              <p className="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                Coordinated brand campaigns, Instagram promotional posts, product advertisements, multi-slide carousels, and event &amp; concert identities—each built with its own typography system, colour theory, and visual storytelling.
+              </p>
+            </div>
+            <div className="lg:col-span-4 flex flex-wrap gap-xs lg:justify-end">
+              {[
+                'Brand Campaigns',
+                'Product Ads',
+                'Carousels',
+                'Festival Systems',
+                'Concert Key Visuals',
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="px-sm py-xs bg-surface-card border-2 border-ink rounded-full font-label text-label-sm uppercase text-ink"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* ASYMMETRIC MASONRY GRID — each project card has its own independent ScrollReveal & capped row stagger */}
       <section className="grid grid-cols-1 md:grid-cols-12 gap-xl items-start mb-3xl">
