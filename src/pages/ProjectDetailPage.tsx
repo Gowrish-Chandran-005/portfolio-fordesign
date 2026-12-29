@@ -120,7 +120,9 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             <span className="material-symbols-outlined">arrow_back</span>{' '}
             {project.category === 'Social Media Creatives'
               ? 'Back to Social Media Creatives'
-              : 'Back to Selected Work'}
+              : project.category === 'Video Editing & Motion Graphics'
+                ? 'Back to Video Editing & Motion Graphics'
+                : 'Back to Selected Work'}
           </button>
           <span className="font-caption italic text-caption text-on-surface-variant">
             {project.subtitleMeta}
@@ -158,36 +160,50 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           </StaggerItem>
         </StaggerContainer>
 
-        {/* Project Cover Artwork (Uncropped) */}
+        {/* Project Cover Artwork or Video Player (Uncropped) */}
         <ScaleReveal kind="artwork" delay={0.14} immediate>
-          <div
-            role={coverSrc ? 'button' : undefined}
-            tabIndex={coverSrc ? 0 : undefined}
-            aria-label={coverSrc ? `Inspect ${project.title} cover artwork` : undefined}
-            onClick={() =>
-              coverSrc &&
-              setLightboxImage({ src: coverSrc, alt: project.imageAlt })
-            }
-            onKeyDown={(e) => {
-              if (coverSrc && (e.key === 'Enter' || e.key === ' ')) {
-                e.preventDefault();
-                setLightboxImage({ src: coverSrc, alt: project.imageAlt });
+          {project.videoUrl ? (
+            <div className="overflow-hidden rounded-card border-2 border-ink shadow-hard bg-ink p-sm sm:p-md md:p-lg flex flex-col items-center">
+              <video
+                src={project.videoUrl}
+                poster={project.videoPoster}
+                controls
+                playsInline
+                preload="metadata"
+                aria-label={`${project.title} video player`}
+                className="w-full max-h-[540px] sm:max-h-[620px] rounded-md object-contain bg-ink"
+              />
+            </div>
+          ) : (
+            <div
+              role={coverSrc ? 'button' : undefined}
+              tabIndex={coverSrc ? 0 : undefined}
+              aria-label={coverSrc ? `Inspect ${project.title} cover artwork` : undefined}
+              onClick={() =>
+                coverSrc &&
+                setLightboxImage({ src: coverSrc, alt: project.imageAlt })
               }
-            }}
-            className={`overflow-hidden rounded-card border-2 border-ink shadow-hard bg-blob-sand relative group ${
-              coverSrc ? 'cursor-zoom-in' : ''
-            }`}
-          >
-            <ProjectArtwork
-              project={project}
-              className="w-full h-[300px] sm:h-[440px] md:h-[520px] lg:h-[560px] object-contain p-sm sm:p-md md:p-xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
-            />
-            {coverSrc && (
-              <span className="absolute bottom-sm right-sm sm:bottom-md sm:right-md bg-surface-card text-ink border-2 border-ink rounded-full px-sm sm:px-md py-xs shadow-hard-sm font-label text-label-sm uppercase opacity-90 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 transition-opacity duration-200 inline-flex items-center gap-xs">
-                <span className="material-symbols-outlined text-base">zoom_in</span> Inspect Artwork
-              </span>
-            )}
-          </div>
+              onKeyDown={(e) => {
+                if (coverSrc && (e.key === 'Enter' || e.key === ' ')) {
+                  e.preventDefault();
+                  setLightboxImage({ src: coverSrc, alt: project.imageAlt });
+                }
+              }}
+              className={`overflow-hidden rounded-card border-2 border-ink shadow-hard bg-blob-sand relative group ${
+                coverSrc ? 'cursor-zoom-in' : ''
+              }`}
+            >
+              <ProjectArtwork
+                project={project}
+                className="w-full h-[300px] sm:h-[440px] md:h-[520px] lg:h-[560px] object-contain p-sm sm:p-md md:p-xl transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.02]"
+              />
+              {coverSrc && (
+                <span className="absolute bottom-sm right-sm sm:bottom-md sm:right-md bg-surface-card text-ink border-2 border-ink rounded-full px-sm sm:px-md py-xs shadow-hard-sm font-label text-label-sm uppercase opacity-90 lg:opacity-0 lg:group-hover:opacity-100 lg:group-focus-visible:opacity-100 transition-opacity duration-200 inline-flex items-center gap-xs">
+                  <span className="material-symbols-outlined text-base">zoom_in</span> Inspect Artwork
+                </span>
+              )}
+            </div>
+          )}
         </ScaleReveal>
       </section>
 

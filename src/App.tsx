@@ -21,6 +21,9 @@ function parseHash(): { route: PageRoute; slug: string | null; category?: Projec
   if (hash === 'work/social-media-creatives') {
     return { route: 'work', slug: null, category: 'Social Media Creatives' };
   }
+  if (hash === 'work/video-editing-motion-graphics') {
+    return { route: 'work', slug: null, category: 'Video Editing & Motion Graphics' };
+  }
   if (hash === 'about') return { route: 'about', slug: null };
   if (hash === 'contact') return { route: 'contact', slug: null };
   if (hash === 'drifter') return { route: 'drifter', slug: null };
@@ -83,7 +86,11 @@ export default function App() {
     setWorkCategory(category);
     setRoute('work');
     window.location.hash =
-      category === 'Social Media Creatives' ? 'work/social-media-creatives' : 'work';
+      category === 'Social Media Creatives'
+        ? 'work/social-media-creatives'
+        : category === 'Video Editing & Motion Graphics'
+          ? 'work/video-editing-motion-graphics'
+          : 'work';
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
@@ -145,7 +152,9 @@ export default function App() {
                 onBack={() =>
                   activeProject.category === 'Social Media Creatives'
                     ? handleOpenCategory('Social Media Creatives')
-                    : handleNavigate('work')
+                    : activeProject.category === 'Video Editing & Motion Graphics'
+                      ? handleOpenCategory('Video Editing & Motion Graphics')
+                      : handleNavigate('work')
                 }
                 onSelectProject={handleSelectProject}
               />

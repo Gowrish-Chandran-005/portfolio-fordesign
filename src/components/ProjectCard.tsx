@@ -73,6 +73,14 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             project={project}
             className={`w-full ${imageHeightClass} ${fitClass} transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]`}
           />
+          {project.videoUrl && (
+            <span className="absolute top-2.5 left-2.5 inline-flex items-center gap-1 bg-ink text-on-primary border-2 border-ink rounded-full px-sm py-0.5 font-label text-label-sm uppercase shadow-hard-sm">
+              <span className="material-symbols-outlined text-sm" aria-hidden="true">
+                play_arrow
+              </span>
+              <span>Reel{project.duration ? ` · ${project.duration}` : ''}</span>
+            </span>
+          )}
         </div>
 
         <header className="flex items-baseline justify-between gap-sm">
@@ -97,7 +105,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
             {labelOverride || project.category}
           </span>
           <span className="inline-flex items-center gap-xs font-label text-label-sm uppercase text-ink group-hover:text-primary transition-all duration-200 group-hover:translate-x-1">
-            View Case →
+            {project.videoUrl ? 'Watch Reel →' : 'View Case →'}
           </span>
         </footer>
       </article>

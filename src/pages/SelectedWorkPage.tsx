@@ -160,6 +160,41 @@ export const SelectedWorkPage: React.FC<SelectedWorkPageProps> = ({
         </section>
       )}
 
+      {/* CATEGORY LANDING INTRO WHEN VIDEO EDITING & MOTION GRAPHICS IS SELECTED */}
+      {selectedCategory === 'Video Editing & Motion Graphics' && (
+        <section className="mb-2xl bg-blob-rose border-2 border-ink rounded-card p-lg md:p-xl shadow-hard-sm">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-lg items-center">
+            <div className="lg:col-span-8 flex flex-col gap-sm">
+              <span className="font-label text-label-sm uppercase text-primary">
+                Curated Category · Short-Form Reels &amp; Motion UI
+              </span>
+              <h2 className="font-display text-display-md-mobile md:text-display-lg text-on-surface uppercase">
+                Video Editing &amp; <span className="text-primary">Motion Graphics</span>
+              </h2>
+              <p className="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                Short-form vertical edits, retention-focused hook pacing, kinetic captions, UI motion overlays, and sound design built for modern social feeds.
+              </p>
+            </div>
+            <div className="lg:col-span-4 flex flex-wrap gap-xs lg:justify-end">
+              {[
+                '9:16 Reels',
+                'Kinetic Captions',
+                'Motion UI Overlays',
+                'Retention Pacing',
+                'Sound Design',
+              ].map((tag) => (
+                <span
+                  key={tag}
+                  className="px-sm py-xs bg-surface-card border-2 border-ink rounded-full font-label text-label-sm uppercase text-ink"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* ASYMMETRIC MASONRY GRID — each project card has its own independent ScrollReveal & capped row stagger */}
       <section className="grid grid-cols-1 md:grid-cols-12 gap-xl items-start mb-3xl">
         {filteredProjects.map((project, idx) => (

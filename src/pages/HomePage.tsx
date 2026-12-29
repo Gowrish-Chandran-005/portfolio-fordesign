@@ -38,6 +38,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   const socialMediaProjects = PROJECTS.filter(
     (p) => p.category === 'Social Media Creatives'
   );
+  const videoProjects = PROJECTS.filter(
+    (p) => p.category === 'Video Editing & Motion Graphics'
+  );
   const homeTools = TOOLS_AND_SOFTWARE.filter((t) => t.featuredHome);
 
   const scrollToFeatured = () => {
@@ -344,6 +347,67 @@ export const HomePage: React.FC<HomePageProps> = ({
             ))}
           </div>
         </section>
+
+        {/* VIDEO EDITING & MOTION GRAPHICS SECTION */}
+        {videoProjects.length > 0 && (
+          <section
+            aria-labelledby="video-motion-heading"
+            className="mt-2xl md:mt-3xl pt-2xl border-t-2 border-ink"
+          >
+            <div className="relative mb-xl md:mb-2xl">
+              <ScrollReveal variant="heading">
+                <span
+                  className="font-display text-display-lg-mobile md:text-display-xl uppercase ghost-outline-mobile md:ghost-outline select-none pointer-events-none block leading-none"
+                  aria-hidden="true"
+                >
+                  MOTION
+                </span>
+              </ScrollReveal>
+              <div className="-mt-md md:-mt-xl flex flex-wrap items-end justify-between gap-md">
+                <ScrollReveal variant="heading" delay={0.05}>
+                  <h2
+                    id="video-motion-heading"
+                    className="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase"
+                  >
+                    Video Editing &amp; <span className="text-primary">Motion Graphics</span>
+                  </h2>
+                </ScrollReveal>
+                <ScrollReveal variant="paragraph" delay={0.14}>
+                  <button
+                    type="button"
+                    onClick={() => onOpenCategory('Video Editing & Motion Graphics')}
+                    className="font-label text-label-lg uppercase text-ink underline decoration-2 underline-offset-4 hover:text-primary hover:underline-offset-8 transition-all duration-150 cursor-pointer"
+                  >
+                    Open Video &amp; Motion ({videoProjects.length}) →
+                  </button>
+                </ScrollReveal>
+              </div>
+              <ScrollReveal variant="paragraph" delay={0.1} className="mt-md">
+                <p className="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                  Retention-driven 9:16 Reels, kinetic typography, animated HUD counters, and crisp story pacing edited in DaVinci Resolve.
+                </p>
+              </ScrollReveal>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-xl items-start">
+              {videoProjects.map((project, idx) => (
+                <ScrollReveal
+                  key={project.id}
+                  variant="card"
+                  delay={(idx % 2) * 0.08}
+                  className="md:col-span-1 lg:col-span-6"
+                >
+                  <ProjectCard
+                    project={project}
+                    onSelect={onSelectProject}
+                    imageHeightClass="h-72 sm:h-80 lg:h-[420px]"
+                    labelOverride={project.homeLabel}
+                  />
+                </ScrollReveal>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* SKILLS & TOOLS STRIP */}
         <div className="mt-2xl md:mt-3xl pt-xl border-t-2 border-ink flex flex-wrap items-center justify-between gap-md">

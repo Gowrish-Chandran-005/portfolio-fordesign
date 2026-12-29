@@ -8,6 +8,7 @@ export const DRIFTER_IMAGES = {
 export type ProjectCategory =
   | 'All'
   | 'Social Media Creatives'
+  | 'Video Editing & Motion Graphics'
   | 'Poster Design'
   | 'Club & Event Design';
 
@@ -43,6 +44,9 @@ export interface ProjectItem {
   coverImage: string;
   image?: string;
   imageAlt: string;
+  videoUrl?: string;
+  videoPoster?: string;
+  duration?: string;
   customArtVariant?:
     | 'kinetic-type'
     | 'drifter-pack'
@@ -66,6 +70,7 @@ export interface ProjectItem {
 export const CATEGORIES: ProjectCategory[] = [
   'All',
   'Social Media Creatives',
+  'Video Editing & Motion Graphics',
   'Poster Design',
   'Club & Event Design',
 ];
@@ -737,6 +742,77 @@ export const PROJECTS: ProjectItem[] = [
         alt: 'MONO // 01 Designed for Deep Focus editorial advertisement',
         title: '03 — Editorial Ad: Designed for Deep Focus',
         caption: '1080 × 1350 · High-contrast chalk-white Swiss layout with spec-sheet CTA',
+        aspect: 'portrait',
+      },
+    ],
+  },
+  {
+    id: 'campus-swipe-app-reel',
+    slug: 'campus-swipe-app-reel',
+    caseNumber: '10',
+    title: 'Campus Street Challenge — Swipe App Reel',
+    shortTitle: 'Campus Swipe App Reel',
+    year: '2026',
+    category: 'Video Editing & Motion Graphics',
+    description:
+      'Fast-paced 9:16 vertical Reel combining street-interview pacing, comment-hook motion UI, kinetic captions, and a live animated saves counter.',
+    homeLabel: 'Video & Motion',
+    featured: true,
+    featuredOnHome: false,
+    masonrySpan: 'tall',
+    aspectRatio: 'portrait',
+    imageFit: 'contain',
+    stackColors: ['bg-blob-rose', 'bg-blob-sand'],
+    coverImage: '/images/projects/video-editing/campus-swipe-app-reel-cover.jpg',
+    image: '/images/projects/video-editing/campus-swipe-app-reel-cover.jpg',
+    imageAlt:
+      'Campus Swipe App Reel opening comment hook overlay with animated mascot badge',
+    videoUrl: '/videos/campus-swipe-app-reel.mp4',
+    videoPoster: '/images/projects/video-editing/campus-swipe-app-reel-cover.jpg',
+    duration: '0:25',
+    role: 'Video Editor & Motion Designer',
+    tools: 'DaVinci Resolve, Motion Graphics, Sound Design',
+    subtitleMeta: 'Project 10 / 9:16 Vertical Reel · 1080 × 1920 · 30 FPS (0:25)',
+    overview:
+      'A 25-second vertical (1080 × 1920) promotional Reel edited for a campus street-challenge campaign. Built to hold retention from frame one, the edit opens with an animated social-comment hook card and character sticker, cuts rapidly across ten campus reactions, and tracks engagement with a live-incrementing “SAVES” HUD counter and punchy kinetic captions.',
+    creativeBrief:
+      'Turn a raw campus street-interview challenge into a high-retention short-form Reel using UI motion overlays, tight J/L-cut pacing, and readable mobile-safe subtitles.',
+    objective:
+      'Maintain narrative momentum across a 25-second arc—hook skepticism in the first 3 seconds, build social proof with the live saves counter, and land a clean punchline.',
+    palette: [
+      { name: 'Acid Lime HUD', hex: '#D8F526' },
+      { name: 'Hook Crimson', hex: '#9E2A3B' },
+      { name: 'Card Obsidian', hex: '#1B1C22' },
+      { name: 'Caption White', hex: '#F7F7F5' },
+    ],
+    typographyPrimary: {
+      label: 'Captions & HUD — Bold Geometric Sans with Lime Emphasis',
+      sample: '10 PEOPLE, 60 SECONDS EACH.',
+    },
+    typographyAccent: {
+      label: 'Motion Hook — Social Comment Card UI',
+      sample: '@campus_skeptic · SAVES 00 → 20',
+    },
+    galleryImages: [
+      {
+        src: '/images/projects/video-editing/campus-swipe-app-reel-cover.jpg',
+        alt: 'Opening hook frame with @campus_skeptic comment overlay and animated sticker',
+        title: '01 — Opening Hook: Comment Card & Motion Sticker',
+        caption: '00:02 · Blurred depth-of-field intro with UI comment pop-in',
+        aspect: 'portrait',
+      },
+      {
+        src: '/images/projects/video-editing/campus-swipe-app-frame-02.jpg',
+        alt: 'Campus challenge intro frame with kinetic caption and SAVES 00 HUD',
+        title: '02 — Challenge Setup & Live Saves HUD',
+        caption: '00:06 · Kinetic subtitle emphasis & animated top-right counter',
+        aspect: 'portrait',
+      },
+      {
+        src: '/images/projects/video-editing/campus-swipe-app-frame-03.jpg',
+        alt: 'Closing payoff frame showing SAVES 20 counter and punchline caption',
+        title: '03 — Payoff & Final Counter State (SAVES 20)',
+        caption: '00:21 · Reaction cut & completed counter progression',
         aspect: 'portrait',
       },
     ],
