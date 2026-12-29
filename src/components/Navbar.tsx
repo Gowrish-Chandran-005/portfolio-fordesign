@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { DRIFTER_IMAGES } from '../data/portfolioData';
 import { ResilientImage } from './ResilientImage';
 
-export type PageRoute = 'home' | 'work' | 'project' | 'about' | 'contact' | 'drifter';
+export type PageRoute = 'home' | 'work' | 'services' | 'project' | 'about' | 'contact' | 'drifter' | 'not-found';
 
 interface NavbarProps {
   currentRoute: PageRoute;
@@ -14,6 +14,7 @@ interface NavbarProps {
 const NAV_ITEMS: { id: PageRoute; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'work', label: 'Work' },
+  { id: 'services', label: 'Services' },
   { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ];

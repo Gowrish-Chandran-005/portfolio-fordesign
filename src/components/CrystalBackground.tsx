@@ -76,10 +76,12 @@ const CRYSTAL_FIELD: CrystalSpec[] = [
 const ROUTE_OFFSETS: Record<PageRoute, { dx: number; dy: number }> = {
   home: { dx: 0, dy: 0 },
   work: { dx: 0.8, dy: 1.5 },
+  services: { dx: -0.4, dy: 1.8 },
   project: { dx: -0.6, dy: 2.2 },
   about: { dx: 0.5, dy: -1.2 },
   contact: { dx: -0.7, dy: 1.0 },
   drifter: { dx: 0.4, dy: -0.8 },
+  'not-found': { dx: 0, dy: 0 },
 };
 
 const TINT_COLORS: Record<

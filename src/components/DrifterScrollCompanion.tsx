@@ -34,6 +34,16 @@ function getContextualInitialStage(route: PageRoute): ScrollStage {
         animClass: 'animate-drifter-idle',
         bgClass: 'bg-blob-peach',
       };
+    case 'services':
+      return {
+        id: 0,
+        label: 'Offering',
+        bubble: '"Pick what fits."',
+        hoverBubble: '"Services & deliverables below."',
+        image: DRIFTER_IMAGES.pointing,
+        animClass: 'animate-drifter-idle',
+        bgClass: 'bg-blob-sand',
+      };
     case 'project':
       return {
         id: 0,

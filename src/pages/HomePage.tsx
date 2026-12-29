@@ -4,6 +4,8 @@ import {
   PROJECTS,
   ProjectCategory,
   TOOLS_AND_SOFTWARE,
+  WHAT_I_DO,
+  WORKFLOW_STEPS,
 } from '../data/portfolioData';
 import { MarqueeRibbon } from '../components/MarqueeRibbon';
 import {
@@ -34,13 +36,16 @@ export const HomePage: React.FC<HomePageProps> = ({
 }) => {
   const [drifterHovered, setDrifterHovered] = useState(false);
 
-  const featuredProjects = PROJECTS.filter((p) => p.featuredOnHome).slice(0, 3);
-  const socialMediaProjects = PROJECTS.filter(
-    (p) => p.category === 'Social Media Creatives'
-  );
-  const videoProjects = PROJECTS.filter(
-    (p) => p.category === 'Video Editing & Motion Graphics'
-  );
+  const featuredSlugs = [
+    'botanica-skincare-campaign',
+    'kixar-sports-campaign',
+    'vibrance-cultural-festival',
+    'anirudh-chennai-concert-campaign',
+    'campus-swipe-app-reel',
+  ];
+  const featuredProjects = featuredSlugs
+    .map((slug) => PROJECTS.find((p) => p.slug === slug))
+    .filter((p): p is NonNullable<typeof p> => Boolean(p));
   const homeTools = TOOLS_AND_SOFTWARE.filter((t) => t.featuredHome);
 
   const scrollToFeatured = () => {
@@ -64,29 +69,21 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Left Column: Display Headline & CTAs */}
           <div className="lg:col-span-7 flex flex-col gap-lg lg:gap-xl">
             <ScrollReveal variant="heading" immediate className="relative">
-              {/* Hand-drawn sparkle doodle */}
-              <svg
-                className="hidden md:block w-8 h-8 text-ink mb-sm"
-                viewBox="0 0 32 32"
-                fill="none"
-                aria-hidden="true"
-              >
-                <path
-                  d="M16 2L18.5 13.5L30 16L18.5 18.5L16 30L13.5 18.5L2 16L13.5 13.5L16 2Z"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinejoin="round"
-                />
-              </svg>
+              <div className="inline-flex items-center gap-xs bg-surface-card border-2 border-ink rounded-full px-md py-xs shadow-hard-sm mb-md">
+                <span className="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
+                <span className="font-label text-label-sm uppercase text-ink">
+                  Open to Design Internships &amp; Freelance Collaborations
+                </span>
+              </div>
               <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase text-balance">
-                Designing ideas into <span className="text-primary">visual experiences.</span>
+                Visuals with purpose. <span className="text-primary">Design with character.</span>
               </h1>
             </ScrollReveal>
 
             {/* Mobile supporting text */}
             <ScrollReveal variant="paragraph" delay={0.1} immediate className="lg:hidden">
               <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                Graphic designer exploring visual identities, experimental posters, typography and digital experiences.
+                I&apos;m Gowrish, a visual designer creating social media campaigns, brand visuals, posters and digital experiences through thoughtful design and visual storytelling.
               </p>
             </ScrollReveal>
 
@@ -122,7 +119,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 onClick={() => onNavigate('work')}
                 className="group w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-sm bg-primary text-on-primary border-2 border-ink rounded px-xl py-md shadow-hard uppercase font-label text-label-lg btn-tactile cursor-pointer"
               >
-                <span>Explore Selected Work</span>
+                <span>Explore My Work</span>
                 <span
                   className="material-symbols-outlined text-lg transition-transform duration-200 group-hover:translate-x-1"
                   aria-hidden="true"
@@ -131,16 +128,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </span>
               </button>
 
-              <a
-                href="#about"
-                onClick={(e) => {
-                  e.preventDefault();
-                  onNavigate('about');
-                }}
-                className="min-h-11 inline-flex items-center justify-center gap-xs font-label text-label-lg uppercase text-ink underline decoration-2 underline-offset-4 hover:text-primary hover:underline-offset-8 transition-all duration-150"
+              <button
+                type="button"
+                onClick={() => onNavigate('contact')}
+                className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-sm bg-surface-card text-ink border-2 border-ink rounded px-lg py-md shadow-hard-sm uppercase font-label text-label-lg hover:bg-blob-peach btn-tactile cursor-pointer"
               >
-                <span>About me</span>
-              </a>
+                <span>Let&apos;s Work Together</span>
+              </button>
 
               <button
                 type="button"
@@ -156,9 +150,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           {/* Right Column (Desktop): Rotated Intro Block + Peach Blob + The Drifter */}
           <div className="hidden lg:flex lg:col-span-5 relative flex-col items-end">
             <SlideUp delay={0.12} immediate className="w-full flex justify-end mb-lg z-20">
-              <div className="bg-surface-card border-2 border-ink rounded-md p-md w-full max-w-[320px] -rotate-2 shadow-hard-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rotate-0 hover:-translate-y-1 hover:shadow-hard">
+              <div className="bg-surface-card border-2 border-ink rounded-md p-md w-full max-w-[340px] -rotate-2 shadow-hard-sm transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:rotate-0 hover:-translate-y-1 hover:shadow-hard">
                 <p className="font-body text-body-md text-on-surface text-pretty">
-                  Graphic designer exploring visual identities, experimental posters, typography and digital experiences.
+                  I&apos;m Gowrish, a visual designer creating social media campaigns, brand visuals, posters and digital experiences through thoughtful design and visual storytelling.
                 </p>
               </div>
             </SlideUp>
@@ -245,169 +239,177 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
         </div>
 
-        {/* 3 Large Stacked-Paper Project Cards — 1 col mobile, balanced 2-col tablet, 3-col desktop */}
+        {/* 5 Prioritized Featured Projects — 3-col top row + 2-col bottom row on desktop */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-xl items-start">
-          {featuredProjects[0] && (
-            <ScrollReveal variant="card" delay={0} className="md:col-span-1 lg:col-span-4">
+          {featuredProjects.map((project, idx) => (
+            <ScrollReveal
+              key={project.id}
+              variant="card"
+              delay={(idx % 3) * 0.08}
+              className={
+                idx < 3
+                  ? `md:col-span-1 lg:col-span-4 ${idx === 1 ? 'lg:mt-xl' : ''}`
+                  : 'md:col-span-1 lg:col-span-6'
+              }
+            >
               <ProjectCard
-                project={featuredProjects[0]}
+                project={project}
                 onSelect={onSelectProject}
-                imageHeightClass="h-72 sm:h-80 lg:h-[400px]"
-                labelOverride={featuredProjects[0].homeLabel}
+                imageHeightClass={
+                  idx < 3
+                    ? 'h-72 sm:h-80 lg:h-[380px]'
+                    : 'h-72 sm:h-80 lg:h-[420px]'
+                }
+                labelOverride={project.homeLabel}
               />
             </ScrollReveal>
-          )}
-
-          {featuredProjects[1] && (
-            <ScrollReveal variant="card" delay={0.1} className="md:col-span-1 lg:col-span-4 lg:mt-xl">
-              <ProjectCard
-                project={featuredProjects[1]}
-                onSelect={onSelectProject}
-                imageHeightClass="h-72 sm:h-80 lg:h-[380px]"
-                labelOverride={featuredProjects[1].homeLabel}
-              />
-            </ScrollReveal>
-          )}
-
-          {featuredProjects[2] && (
-            <ScrollReveal variant="card" delay={0.2} className="md:col-span-2 md:max-w-[calc(50%-16px)] md:mx-auto md:w-full lg:max-w-none lg:col-span-4">
-              <ProjectCard
-                project={featuredProjects[2]}
-                onSelect={onSelectProject}
-                imageHeightClass="h-72 sm:h-80 lg:h-[360px]"
-                labelOverride={featuredProjects[2].homeLabel}
-              />
-            </ScrollReveal>
-          )}
+          ))}
         </div>
 
-        {/* SOCIAL MEDIA CREATIVES CATEGORY LANDING SECTION */}
+        {/* CATEGORY QUICK LINKS */}
+        <div className="mt-xl flex flex-wrap items-center gap-sm pt-lg border-t-2 border-ink/15">
+          <span className="font-label text-label-sm uppercase text-on-surface-variant mr-xs">
+            Browse by discipline:
+          </span>
+          {(
+            [
+              'Social Media Creatives',
+              'Video Editing & Motion Graphics',
+              'Poster Design',
+              'Club & Event Design',
+            ] as ProjectCategory[]
+          ).map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => onOpenCategory(cat)}
+              className="px-md py-xs bg-surface-card border-2 border-ink rounded-full font-label text-label-sm uppercase text-ink hover:bg-primary hover:text-on-primary chip-tactile cursor-pointer"
+            >
+              {cat} →
+            </button>
+          ))}
+        </div>
+
+        {/* WHAT I DO SECTION */}
         <section
-          aria-labelledby="social-media-creatives-heading"
+          aria-labelledby="what-i-do-heading"
           className="mt-2xl md:mt-3xl pt-2xl border-t-2 border-ink"
         >
-          <div className="relative mb-xl md:mb-2xl">
+          <div className="flex flex-wrap items-end justify-between gap-md mb-xl">
             <ScrollReveal variant="heading">
-              <span
-                className="font-display text-display-lg-mobile md:text-display-xl uppercase ghost-outline-mobile md:ghost-outline select-none pointer-events-none block leading-none"
-                aria-hidden="true"
-              >
-                CAMPAIGNS
+              <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                Capabilities &amp; Services
               </span>
+              <h2
+                id="what-i-do-heading"
+                className="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase"
+              >
+                What I <span className="text-primary">Do</span>
+              </h2>
             </ScrollReveal>
-            <div className="-mt-md md:-mt-xl flex flex-wrap items-end justify-between gap-md">
-              <ScrollReveal variant="heading" delay={0.05}>
-                <h2
-                  id="social-media-creatives-heading"
-                  className="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase"
-                >
-                  Social Media <span className="text-primary">Creatives</span>
-                </h2>
-              </ScrollReveal>
-              <ScrollReveal variant="paragraph" delay={0.14}>
+            <ScrollReveal variant="paragraph" delay={0.1}>
+              <button
+                type="button"
+                onClick={() => onNavigate('services')}
+                className="font-label text-label-lg uppercase text-ink underline decoration-2 underline-offset-4 hover:text-primary hover:underline-offset-8 transition-all duration-150 cursor-pointer"
+              >
+                View full services &amp; deliverables →
+              </button>
+            </ScrollReveal>
+          </div>
+
+          <StaggerContainer
+            stagger={STAGGER_TIMING.tight}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg"
+          >
+            {WHAT_I_DO.map((item) => (
+              <StaggerItem key={item.number} variant="card">
                 <button
                   type="button"
-                  onClick={() => onOpenCategory('Social Media Creatives')}
-                  className="font-label text-label-lg uppercase text-ink underline decoration-2 underline-offset-4 hover:text-primary hover:underline-offset-8 transition-all duration-150 cursor-pointer"
-                >
-                  Open full category ({socialMediaProjects.length} campaigns) →
-                </button>
-              </ScrollReveal>
-            </div>
-            <ScrollReveal variant="paragraph" delay={0.1} className="mt-md">
-              <p className="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
-                Brand launches, product advertisements, multi-slide carousels, cultural festival identities, and conceptual concert visuals—art-directed for social feeds with distinct typography and colour systems.
-              </p>
-            </ScrollReveal>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-xl items-start">
-            {socialMediaProjects.map((project, idx) => (
-              <ScrollReveal
-                key={project.id}
-                variant="card"
-                delay={(idx % 3) * 0.08}
-                className={
-                  idx < 2
-                    ? 'md:col-span-1 lg:col-span-6'
-                    : 'md:col-span-1 lg:col-span-4'
-                }
-              >
-                <ProjectCard
-                  project={project}
-                  onSelect={onSelectProject}
-                  imageHeightClass={
-                    idx < 2
-                      ? 'h-72 sm:h-80 lg:h-[420px]'
-                      : 'h-72 sm:h-80 lg:h-[340px]'
+                  onClick={() =>
+                    item.targetCategory
+                      ? onOpenCategory(item.targetCategory)
+                      : onNavigate(item.targetRoute || 'services')
                   }
-                  labelOverride={project.homeLabel}
-                />
-              </ScrollReveal>
+                  className="w-full h-full text-left bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col justify-between gap-md card-lift cursor-pointer group"
+                >
+                  <div className="flex flex-col gap-sm">
+                    <span className="inline-block self-start px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
+                      {item.number}
+                    </span>
+                    <h3 className="font-headline text-headline-sm text-ink group-hover:text-primary transition-colors">
+                      {item.title}
+                    </h3>
+                    <ul className="flex flex-col gap-xs pt-xs border-t border-ink/15">
+                      {item.deliverables.map((del) => (
+                        <li
+                          key={del}
+                          className="font-body text-body-md text-on-surface-variant flex items-baseline gap-xs"
+                        >
+                          <span className="text-primary text-xs" aria-hidden="true">
+                            ✦
+                          </span>
+                          <span>{del}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <span className="font-label text-label-sm uppercase text-primary inline-flex items-center gap-xs group-hover:translate-x-1 transition-transform">
+                    Explore {item.targetCategory ? 'Work' : 'Services'} →
+                  </span>
+                </button>
+              </StaggerItem>
             ))}
-          </div>
+          </StaggerContainer>
         </section>
 
-        {/* VIDEO EDITING & MOTION GRAPHICS SECTION */}
-        {videoProjects.length > 0 && (
-          <section
-            aria-labelledby="video-motion-heading"
-            className="mt-2xl md:mt-3xl pt-2xl border-t-2 border-ink"
-          >
-            <div className="relative mb-xl md:mb-2xl">
-              <ScrollReveal variant="heading">
-                <span
-                  className="font-display text-display-lg-mobile md:text-display-xl uppercase ghost-outline-mobile md:ghost-outline select-none pointer-events-none block leading-none"
-                  aria-hidden="true"
-                >
-                  MOTION
-                </span>
-              </ScrollReveal>
-              <div className="-mt-md md:-mt-xl flex flex-wrap items-end justify-between gap-md">
-                <ScrollReveal variant="heading" delay={0.05}>
-                  <h2
-                    id="video-motion-heading"
-                    className="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase"
-                  >
-                    Video Editing &amp; <span className="text-primary">Motion Graphics</span>
-                  </h2>
-                </ScrollReveal>
-                <ScrollReveal variant="paragraph" delay={0.14}>
-                  <button
-                    type="button"
-                    onClick={() => onOpenCategory('Video Editing & Motion Graphics')}
-                    className="font-label text-label-lg uppercase text-ink underline decoration-2 underline-offset-4 hover:text-primary hover:underline-offset-8 transition-all duration-150 cursor-pointer"
-                  >
-                    Open Video &amp; Motion ({videoProjects.length}) →
-                  </button>
-                </ScrollReveal>
-              </div>
-              <ScrollReveal variant="paragraph" delay={0.1} className="mt-md">
-                <p className="font-body text-body-md md:text-body-lg text-on-surface-variant max-w-prose text-pretty">
-                  Retention-driven 9:16 Reels, kinetic typography, animated HUD counters, and crisp story pacing edited in DaVinci Resolve.
-                </p>
-              </ScrollReveal>
-            </div>
+        {/* HOW I WORK SECTION */}
+        <section
+          aria-labelledby="how-i-work-heading"
+          className="mt-2xl md:mt-3xl pt-2xl border-t-2 border-ink"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-md mb-xl">
+            <ScrollReveal variant="heading">
+              <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                Creative Process
+              </span>
+              <h2
+                id="how-i-work-heading"
+                className="font-display text-display-lg-mobile md:text-display-lg text-on-surface uppercase"
+              >
+                How I <span className="text-primary">Work</span>
+              </h2>
+            </ScrollReveal>
+            <span className="font-caption italic text-caption text-on-surface-variant">
+              Four-stage design workflow
+            </span>
+          </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-xl items-start">
-              {videoProjects.map((project, idx) => (
-                <ScrollReveal
-                  key={project.id}
-                  variant="card"
-                  delay={(idx % 2) * 0.08}
-                  className="md:col-span-1 lg:col-span-6"
+          <StaggerContainer
+            stagger={STAGGER_TIMING.tight}
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg"
+          >
+            {WORKFLOW_STEPS.map((stage, idx) => (
+              <StaggerItem key={stage.step} variant="slideUp">
+                <div
+                  className={`h-full border-2 border-ink rounded-card p-lg flex flex-col gap-sm ${
+                    idx % 2 === 0 ? 'bg-blob-sand' : 'bg-surface-card'
+                  }`}
                 >
-                  <ProjectCard
-                    project={project}
-                    onSelect={onSelectProject}
-                    imageHeightClass="h-72 sm:h-80 lg:h-[420px]"
-                    labelOverride={project.homeLabel}
-                  />
-                </ScrollReveal>
-              ))}
-            </div>
-          </section>
-        )}
+                  <span className="font-display text-display-md-mobile text-primary leading-none">
+                    {stage.step}
+                  </span>
+                  <h3 className="font-headline text-headline-sm text-ink">
+                    {stage.title}
+                  </h3>
+                  <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                    {stage.description}
+                  </p>
+                </div>
+              </StaggerItem>
+            ))}
+          </StaggerContainer>
+        </section>
 
         {/* SKILLS & TOOLS STRIP */}
         <div className="mt-2xl md:mt-3xl pt-xl border-t-2 border-ink flex flex-wrap items-center justify-between gap-md">
@@ -459,16 +461,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                     className="lg:hidden w-16 h-16 rounded-full border-2 border-ink object-cover bg-surface shrink-0"
                   />
                   <h2 className="font-display text-display-md-mobile md:text-display-lg text-on-surface uppercase">
-                    Got something <span className="text-primary">in mind?</span>
+                    Have something <span className="text-primary">worth creating?</span>
                   </h2>
                 </div>
               </ScrollReveal>
               <ScrollReveal variant="paragraph" delay={0.12}>
-                <p className="hidden md:block font-body text-body-lg text-on-surface max-w-prose">
-                  From bold exhibition posters to complete brand identities, let&apos;s build something tactile and unforgettable.
+                <p className="font-body text-body-md md:text-body-lg text-on-surface max-w-prose">
+                  Whether it&apos;s a brand campaign, a creative collaboration or a design opportunity, I&apos;d love to hear about it.
                 </p>
               </ScrollReveal>
-              <ScrollReveal variant="paragraph" delay={0.18} className="pt-xs md:pt-sm">
+              <ScrollReveal variant="paragraph" delay={0.18} className="pt-xs md:pt-sm flex flex-wrap items-center gap-md">
                 <button
                   type="button"
                   onClick={() => onNavigate('contact')}
@@ -482,6 +484,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                     arrow_forward
                   </span>
                 </button>
+                <a
+                  href="/resume/Gowrish_Chandran_Design_Portfolio.pdf"
+                  download="Gowrish_Chandran_Design_Portfolio.pdf"
+                  className="min-h-11 inline-flex items-center justify-center gap-xs font-label text-label-lg uppercase text-ink underline decoration-2 underline-offset-4 hover:text-primary hover:underline-offset-8 transition-all duration-150"
+                >
+                  <span>Download Portfolio PDF</span>
+                </a>
               </ScrollReveal>
             </div>
 

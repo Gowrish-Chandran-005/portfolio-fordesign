@@ -19,10 +19,11 @@ interface ProjectDetailPageProps {
 
 const CASE_SECTIONS = [
   { id: 'overview', label: '01 Overview' },
-  { id: 'main-artwork', label: '02 Main Artwork' },
-  { id: 'gallery', label: '03 Campaign Gallery' },
-  { id: 'palette', label: '04 Colour Palette' },
-  { id: 'typography', label: '05 Typography' },
+  { id: 'brief', label: '02 The Brief' },
+  { id: 'strategy', label: '03 Creative Strategy' },
+  { id: 'execution', label: '04 Design Execution' },
+  { id: 'applications', label: '05 Applications' },
+  { id: 'reflection', label: '06 Reflection' },
 ];
 
 export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
@@ -130,32 +131,56 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
         </FadeIn>
 
         <ScrollReveal variant="heading" delay={0.05} immediate>
+          <div className="mb-sm flex flex-wrap items-center gap-xs">
+            <span className="px-sm py-xs bg-blob-peach border-2 border-ink rounded-full font-label text-label-sm uppercase text-ink">
+              {project.status}
+            </span>
+            <span className="px-sm py-xs bg-surface-card border-2 border-ink rounded-full font-label text-label-sm uppercase text-primary">
+              {project.category}
+            </span>
+          </div>
           <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-surface uppercase mb-lg text-balance">
             {leadingWords} <span className="text-primary">{lastWord}</span>
           </h1>
         </ScrollReveal>
 
-        {/* Meta Row — Role & Tools Only */}
+        {/* Meta Row — Role, Tools, Industry, Type */}
         <StaggerContainer
           immediate
           stagger={STAGGER_TIMING.tight}
           delayChildren={0.1}
-          className="grid grid-cols-1 sm:grid-cols-2 gap-md sm:gap-lg border-y-2 border-ink py-md mb-xl"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-md sm:gap-lg border-y-2 border-ink py-md mb-xl"
         >
           <StaggerItem variant="paragraph">
             <span className="font-label text-label-sm uppercase text-on-surface-variant block">
               Role
             </span>
-            <span className="font-headline text-body-lg sm:text-headline-sm font-bold text-on-surface break-words">
+            <span className="font-headline text-body-lg font-bold text-on-surface break-words">
               {project.role}
             </span>
           </StaggerItem>
           <StaggerItem variant="paragraph">
             <span className="font-label text-label-sm uppercase text-on-surface-variant block">
-              Tools
+              Tools Used
             </span>
-            <span className="font-headline text-body-lg sm:text-headline-sm font-bold text-on-surface break-words">
+            <span className="font-headline text-body-lg font-bold text-on-surface break-words">
               {project.tools}
+            </span>
+          </StaggerItem>
+          <StaggerItem variant="paragraph">
+            <span className="font-label text-label-sm uppercase text-on-surface-variant block">
+              Industry
+            </span>
+            <span className="font-headline text-body-lg font-bold text-on-surface break-words">
+              {project.industry}
+            </span>
+          </StaggerItem>
+          <StaggerItem variant="paragraph">
+            <span className="font-label text-label-sm uppercase text-on-surface-variant block">
+              Project Type
+            </span>
+            <span className="font-headline text-body-lg font-bold text-on-surface break-words">
+              {project.projectType}
             </span>
           </StaggerItem>
         </StaggerContainer>
@@ -262,7 +287,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
           </FadeIn>
         </aside>
 
-        {/* Main Vertical Story */}
+        {/* Main Vertical Case Study */}
         <div className="lg:col-span-9 flex flex-col gap-2xl md:gap-3xl">
           {/* 01 OVERVIEW */}
           <section id="overview" className="scroll-mt-28 flex flex-col gap-lg">
@@ -271,7 +296,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                 01
               </span>
               <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
-                Overview
+                Project Overview
               </h2>
               <ResilientImage
                 src={DRIFTER_IMAGES.pointing}
@@ -286,44 +311,217 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
               </p>
             </ScrollReveal>
 
-            {(project.creativeBrief || project.objective) && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-md pt-xs">
-                {project.creativeBrief && (
-                  <div className="bg-surface-card border-2 border-ink rounded-card p-md md:p-lg card-lift">
-                    <span className="font-label text-label-sm uppercase text-primary block mb-xs">
-                      Creative Direction
-                    </span>
-                    <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                      {project.creativeBrief}
-                    </p>
-                  </div>
-                )}
-                {project.objective && (
-                  <div className="bg-blob-sand border-2 border-ink rounded-card p-md md:p-lg card-lift">
-                    <span className="font-label text-label-sm uppercase text-primary block mb-xs">
-                      Design Approach
-                    </span>
-                    <p className="font-body text-body-md text-on-surface text-pretty">
-                      {project.objective}
-                    </p>
-                  </div>
-                )}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-sm pt-xs">
+              <div className="bg-surface-card border-2 border-ink rounded-md p-sm">
+                <span className="font-label text-label-sm uppercase text-on-surface-variant block">
+                  Category
+                </span>
+                <span className="font-body text-body-md font-semibold text-ink">
+                  {project.category}
+                </span>
               </div>
-            )}
+              <div className="bg-surface-card border-2 border-ink rounded-md p-sm">
+                <span className="font-label text-label-sm uppercase text-on-surface-variant block">
+                  Status
+                </span>
+                <span className="font-body text-body-md font-semibold text-primary">
+                  {project.status}
+                </span>
+              </div>
+              <div className="bg-surface-card border-2 border-ink rounded-md p-sm">
+                <span className="font-label text-label-sm uppercase text-on-surface-variant block">
+                  Industry
+                </span>
+                <span className="font-body text-body-md font-semibold text-ink">
+                  {project.industry}
+                </span>
+              </div>
+              <div className="bg-surface-card border-2 border-ink rounded-md p-sm">
+                <span className="font-label text-label-sm uppercase text-on-surface-variant block">
+                  Timeline
+                </span>
+                <span className="font-body text-body-md font-semibold text-ink">
+                  {project.year || '2026'}
+                </span>
+              </div>
+            </div>
           </section>
 
-          {/* 02 MAIN ARTWORK */}
-          {project.galleryImages[0] && (
-            <section id="main-artwork" className="scroll-mt-28 flex flex-col gap-lg">
-              <ScrollReveal variant="heading" className="flex items-center gap-md">
+          {/* 02 THE BRIEF */}
+          <section id="brief" className="scroll-mt-28 flex flex-col gap-lg">
+            <ScrollReveal variant="heading" className="flex items-center gap-md">
+              <span className="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
+                02
+              </span>
+              <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
+                The Brief
+              </h2>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-md">
+              <div className="bg-surface-card border-2 border-ink rounded-card p-lg card-lift">
+                <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                  Design Objective
+                </span>
+                <p className="font-body text-body-md text-on-surface text-pretty">
+                  {project.brief.objective}
+                </p>
+              </div>
+              <div className="bg-blob-sand border-2 border-ink rounded-card p-lg card-lift">
+                <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                  Communication Problem
+                </span>
+                <p className="font-body text-body-md text-on-surface text-pretty">
+                  {project.brief.problem}
+                </p>
+              </div>
+              <div className="bg-blob-peach border-2 border-ink rounded-card p-lg card-lift">
+                <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                  Target Audience
+                </span>
+                <p className="font-body text-body-md text-on-surface text-pretty">
+                  {project.brief.audience}
+                </p>
+              </div>
+              <div className="bg-surface-card border-2 border-ink rounded-card p-lg card-lift">
+                <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                  Intended Outcome
+                </span>
+                <p className="font-body text-body-md text-on-surface text-pretty">
+                  {project.brief.goal}
+                </p>
+              </div>
+            </div>
+          </section>
+
+          {/* 03 CREATIVE STRATEGY */}
+          <section id="strategy" className="scroll-mt-28 flex flex-col gap-lg">
+            <ScrollReveal variant="heading" className="flex items-center justify-between gap-md">
+              <div className="flex items-center gap-md">
                 <span className="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
-                  02
+                  03
                 </span>
                 <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
-                  Main Artwork
+                  Creative Strategy
                 </h2>
-              </ScrollReveal>
+              </div>
+              {copiedHex && (
+                <span className="font-caption italic text-caption text-primary">
+                  Copied {copiedHex}
+                </span>
+              )}
+            </ScrollReveal>
 
+            <div className="bg-surface-card paper-dots border-2 border-ink rounded-card p-lg md:p-xl grid grid-cols-1 md:grid-cols-2 gap-lg">
+              <div>
+                <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                  Visual Direction
+                </span>
+                <p className="font-body text-body-md text-on-surface text-pretty">
+                  {project.strategy.visualDirection}
+                </p>
+              </div>
+              <div>
+                <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                  Moodboard &amp; References
+                </span>
+                <p className="font-body text-body-md text-on-surface text-pretty">
+                  {project.strategy.moodboard}
+                </p>
+              </div>
+              <div>
+                <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                  Colour Rationale
+                </span>
+                <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                  {project.strategy.colourRationale}
+                </p>
+              </div>
+              <div>
+                <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                  Typography &amp; Hierarchy
+                </span>
+                <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                  {project.strategy.typographyRationale} {project.strategy.composition}
+                </p>
+              </div>
+            </div>
+
+            {/* Colour Palette Swatches */}
+            <StaggerContainer
+              stagger={STAGGER_TIMING.tight}
+              className="grid grid-cols-2 md:grid-cols-4 gap-md"
+            >
+              {project.palette.map((swatch) => (
+                <StaggerItem key={swatch.hex + swatch.name} variant="card">
+                  <button
+                    type="button"
+                    onClick={() => handleCopyHex(swatch.hex)}
+                    title={`Click to copy ${swatch.hex}`}
+                    className="w-full text-left border-2 border-ink rounded-md overflow-hidden bg-surface-card card-lift cursor-pointer"
+                  >
+                    <div
+                      className="h-20 border-b-2 border-ink"
+                      style={{ backgroundColor: swatch.hex }}
+                    />
+                    <div className="p-sm">
+                      <span className="font-label text-label-sm uppercase block text-ink">
+                        {swatch.name}
+                      </span>
+                      <span className="font-caption italic text-caption text-on-surface-variant">
+                        {copiedHex === swatch.hex ? 'Copied!' : swatch.hex}
+                      </span>
+                    </div>
+                  </button>
+                </StaggerItem>
+              ))}
+            </StaggerContainer>
+
+            {/* Typography Details */}
+            <StaggerContainer
+              stagger={STAGGER_TIMING.base}
+              className="grid grid-cols-1 md:grid-cols-2 gap-lg"
+            >
+              <StaggerItem variant="card">
+                <div className="bg-surface-card border-2 border-ink rounded-card p-lg h-full card-lift">
+                  <span className="font-label text-label-sm uppercase text-primary block mb-sm">
+                    {project.typographyPrimary.label}
+                  </span>
+                  <p className="font-display text-display-md-mobile md:text-display-lg text-on-surface uppercase leading-none">
+                    {project.typographyPrimary.sample}
+                  </p>
+                </div>
+              </StaggerItem>
+              <StaggerItem variant="card">
+                <div className="bg-surface-card border-2 border-ink rounded-card p-lg h-full card-lift">
+                  <span className="font-label text-label-sm uppercase text-primary block mb-sm">
+                    {project.typographyAccent.label}
+                  </span>
+                  <p className="font-accent italic text-display-md-mobile text-on-surface">
+                    {project.typographyAccent.sample}
+                  </p>
+                </div>
+              </StaggerItem>
+            </StaggerContainer>
+          </section>
+
+          {/* 04 DESIGN EXECUTION (MAIN ARTWORK + GALLERY) */}
+          <section id="execution" className="scroll-mt-28 flex flex-col gap-xl">
+            <ScrollReveal variant="heading" className="flex items-center justify-between gap-md">
+              <div className="flex items-center gap-md">
+                <span className="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
+                  04
+                </span>
+                <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
+                  Design Execution
+                </h2>
+              </div>
+              <span className="font-caption italic text-caption text-on-surface-variant tabular-nums">
+                {additionalGallery.length} {additionalGallery.length === 1 ? 'piece' : 'pieces'}
+              </span>
+            </ScrollReveal>
+
+            {project.galleryImages[0] && (
               <ScaleReveal kind="artwork">
                 <div
                   onClick={() =>
@@ -353,24 +551,7 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
                   </div>
                 </div>
               </ScaleReveal>
-            </section>
-          )}
-
-          {/* 03 CAMPAIGN & SERIES GALLERY */}
-          <section id="gallery" className="scroll-mt-28 flex flex-col gap-lg">
-            <ScrollReveal variant="heading" className="flex items-center justify-between gap-md">
-              <div className="flex items-center gap-md">
-                <span className="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
-                  03
-                </span>
-                <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
-                  Complete Artwork Gallery
-                </h2>
-              </div>
-              <span className="font-caption italic text-caption text-on-surface-variant tabular-nums">
-                {additionalGallery.length} {additionalGallery.length === 1 ? 'piece' : 'pieces'}
-              </span>
-            </ScrollReveal>
+            )}
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-lg">
               {additionalGallery.map((item, idx) => (
@@ -421,90 +602,104 @@ export const ProjectDetailPage: React.FC<ProjectDetailPageProps> = ({
             </div>
           </section>
 
-          {/* 04 COLOUR PALETTE */}
-          <section id="palette" className="scroll-mt-28 flex flex-col gap-lg">
-            <ScrollReveal variant="heading" className="flex items-center justify-between gap-md">
-              <div className="flex items-center gap-md">
-                <span className="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
-                  04
-                </span>
-                <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
-                  Colour Palette
-                </h2>
-              </div>
-              {copiedHex && (
-                <span className="font-caption italic text-caption text-primary">
-                  Copied {copiedHex}
-                </span>
-              )}
-            </ScrollReveal>
-
-            <StaggerContainer
-              stagger={STAGGER_TIMING.tight}
-              className="grid grid-cols-2 md:grid-cols-4 gap-md"
-            >
-              {project.palette.map((swatch) => (
-                <StaggerItem key={swatch.hex + swatch.name} variant="card">
-                  <button
-                    type="button"
-                    onClick={() => handleCopyHex(swatch.hex)}
-                    title={`Click to copy ${swatch.hex}`}
-                    className="w-full text-left border-2 border-ink rounded-md overflow-hidden bg-surface-card card-lift cursor-pointer"
-                  >
-                    <div
-                      className="h-24 border-b-2 border-ink"
-                      style={{ backgroundColor: swatch.hex }}
-                    />
-                    <div className="p-sm">
-                      <span className="font-label text-label-sm uppercase block text-ink">
-                        {swatch.name}
-                      </span>
-                      <span className="font-caption italic text-caption text-on-surface-variant">
-                        {copiedHex === swatch.hex ? 'Copied!' : swatch.hex}
-                      </span>
-                    </div>
-                  </button>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
-          </section>
-
-          {/* 05 TYPOGRAPHY */}
-          <section id="typography" className="scroll-mt-28 flex flex-col gap-lg">
+          {/* 05 REAL-WORLD APPLICATIONS */}
+          <section id="applications" className="scroll-mt-28 flex flex-col gap-lg">
             <ScrollReveal variant="heading" className="flex items-center gap-md">
               <span className="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
                 05
               </span>
               <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
-                Typography Details
+                Real-World Applications
               </h2>
             </ScrollReveal>
 
-            <StaggerContainer
-              stagger={STAGGER_TIMING.base}
-              className="grid grid-cols-1 md:grid-cols-2 gap-lg"
-            >
-              <StaggerItem variant="card">
-                <div className="bg-surface-card border-2 border-ink rounded-card p-lg h-full card-lift">
-                  <span className="font-label text-label-sm uppercase text-primary block mb-sm">
-                    {project.typographyPrimary.label}
-                  </span>
-                  <p className="font-display text-display-md-mobile md:text-display-lg text-on-surface uppercase leading-none">
-                    {project.typographyPrimary.sample}
-                  </p>
+            <div className="bg-blob-sand border-2 border-ink rounded-card p-lg md:p-xl grid grid-cols-1 md:grid-cols-12 gap-lg items-center">
+              <div className="md:col-span-5 flex justify-center">
+                {/* Realistic Social Feed Frame Preview using actual project artwork */}
+                <div className="w-full max-w-[280px] bg-surface-card border-2 border-ink rounded-2xl p-sm shadow-hard-sm">
+                  <div className="flex items-center justify-between pb-xs mb-xs border-b border-ink/15">
+                    <span className="font-label text-label-sm uppercase text-ink">
+                      {project.shortTitle || project.title}
+                    </span>
+                    <span className="font-caption italic text-caption text-on-surface-variant">
+                      {project.videoUrl ? '9:16 Reel' : project.aspectRatio === 'square' ? '1:1 Feed' : '4:5 Feed'}
+                    </span>
+                  </div>
+                  <div className="rounded-md overflow-hidden border border-ink/20 bg-surface aspect-[4/5] flex items-center justify-center">
+                    <ResilientImage
+                      src={coverSrc || ''}
+                      alt={`${project.title} social feed preview`}
+                      className="w-full h-full object-contain"
+                    />
+                  </div>
+                  <div className="pt-xs flex items-center justify-between text-on-surface-variant font-caption italic text-caption">
+                    <span>In-feed preview</span>
+                    <span>{project.status}</span>
+                  </div>
                 </div>
-              </StaggerItem>
-              <StaggerItem variant="card">
-                <div className="bg-surface-card border-2 border-ink rounded-card p-lg h-full card-lift">
-                  <span className="font-label text-label-sm uppercase text-primary block mb-sm">
-                    {project.typographyAccent.label}
-                  </span>
-                  <p className="font-accent italic text-display-md-mobile text-on-surface">
-                    {project.typographyAccent.sample}
-                  </p>
-                </div>
-              </StaggerItem>
-            </StaggerContainer>
+              </div>
+
+              <div className="md:col-span-7 flex flex-col gap-md">
+                <span className="font-label text-label-sm uppercase text-primary">
+                  Deployment Contexts
+                </span>
+                <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                  Designed to maintain hierarchy, contrast, and legibility across mobile social feeds and physical/digital event touchpoints:
+                </p>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-sm">
+                  {project.applications.map((app) => (
+                    <li
+                      key={app}
+                      className="bg-surface-card border-2 border-ink rounded-md p-sm font-label text-label-sm uppercase text-ink flex items-center gap-xs"
+                    >
+                      <span className="text-primary" aria-hidden="true">
+                        ✦
+                      </span>
+                      <span>{app}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          {/* 06 PROJECT REFLECTION */}
+          <section id="reflection" className="scroll-mt-28 flex flex-col gap-lg">
+            <ScrollReveal variant="heading" className="flex items-center gap-md">
+              <span className="px-sm py-xs bg-secondary text-on-secondary border-2 border-ink rounded font-label text-label-sm">
+                06
+              </span>
+              <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
+                Project Reflection
+              </h2>
+            </ScrollReveal>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-md">
+              <div className="bg-surface-card border-2 border-ink rounded-card p-lg card-lift">
+                <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                  What I Learned
+                </span>
+                <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                  {project.reflection.learned}
+                </p>
+              </div>
+              <div className="bg-surface-card border-2 border-ink rounded-card p-lg card-lift">
+                <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                  Challenge Addressed
+                </span>
+                <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                  {project.reflection.challenge}
+                </p>
+              </div>
+              <div className="bg-blob-peach border-2 border-ink rounded-card p-lg card-lift">
+                <span className="font-label text-label-sm uppercase text-primary block mb-xs">
+                  Next Iteration
+                </span>
+                <p className="font-body text-body-md text-on-surface text-pretty">
+                  {project.reflection.nextIteration}
+                </p>
+              </div>
+            </div>
           </section>
 
           {/* NEXT PROJECT CARD */}

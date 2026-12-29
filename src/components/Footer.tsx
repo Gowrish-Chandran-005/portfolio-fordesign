@@ -1,4 +1,5 @@
 import React from 'react';
+import { buildWhatsAppUrl, CONTACT_CONFIG, isWhatsAppConfigured } from '../config/contact';
 import { DRIFTER_IMAGES } from '../data/portfolioData';
 import { ScrollReveal } from './motion/ScrollReveal';
 import { PageRoute } from './Navbar';
@@ -51,6 +52,16 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             Work
           </a>
           <a
+            href="#services"
+            onClick={(e) => {
+              e.preventDefault();
+              onNavigate('services');
+            }}
+            className="font-label text-label-sm uppercase text-on-surface hover:text-primary transition-colors"
+          >
+            Services
+          </a>
+          <a
             href="#about"
             onClick={(e) => {
               e.preventDefault();
@@ -92,12 +103,23 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <span className="material-symbols-outlined">work</span>
           </a>
           <a
-            href="mailto:gowrishananthi@gmail.com"
-            aria-label="Email gowrishananthi@gmail.com"
+            href={`mailto:${CONTACT_CONFIG.email}`}
+            aria-label={`Email ${CONTACT_CONFIG.email}`}
             className="inline-flex items-center justify-center w-11 h-11 bg-surface border-2 border-ink rounded-full text-ink hover:bg-blob-peach chip-tactile"
           >
             <span className="material-symbols-outlined">mail</span>
           </a>
+          {isWhatsAppConfigured() && buildWhatsAppUrl() && (
+            <a
+              href={buildWhatsAppUrl() || '#'}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Chat on WhatsApp"
+              className="inline-flex items-center justify-center w-11 h-11 bg-surface border-2 border-ink rounded-full text-ink hover:bg-blob-peach chip-tactile"
+            >
+              <span className="material-symbols-outlined">chat</span>
+            </a>
+          )}
 
           <button
             type="button"

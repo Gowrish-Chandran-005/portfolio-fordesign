@@ -13,11 +13,13 @@ import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { ProjectDetailPage } from './pages/ProjectDetailPage';
 import { SelectedWorkPage } from './pages/SelectedWorkPage';
+import { ServicesPage } from './pages/ServicesPage';
 
 function parseHash(): { route: PageRoute; slug: string | null; category?: ProjectCategory } {
   const hash = window.location.hash.replace(/^#/, '');
   if (!hash || hash === 'home' || hash === 'top') return { route: 'home', slug: null };
   if (hash === 'work') return { route: 'work', slug: null, category: 'All' };
+  if (hash === 'services') return { route: 'services', slug: null };
   if (hash === 'work/social-media-creatives') {
     return { route: 'work', slug: null, category: 'Social Media Creatives' };
   }
@@ -32,9 +34,9 @@ function parseHash(): { route: PageRoute; slug: string | null; category?: Projec
     if (PROJECTS.some((p) => p.slug === slug)) {
       return { route: 'project', slug };
     }
-    return { route: 'work', slug: null, category: 'All' };
+    return { route: 'not-found', slug: null };
   }
-  return { route: 'home', slug: null };
+  return { route: 'not-found', slug: null };
 }
 
 export default function App() {
@@ -46,6 +48,7 @@ export default function App() {
   const [workCategory, setWorkCategory] = useState<ProjectCategory>(
     initial.category || 'All'
   );
+  const [preselectedInquiryType, setPreselectedInquiryType] = useState<string>('');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [forceReducedMotion, setForceReducedMotion] = useState(() => {
     if (typeof window !== 'undefined' && window.matchMedia) {
@@ -91,6 +94,13 @@ export default function App() {
         : category === 'Video Editing & Motion Graphics'
           ? 'work/video-editing-motion-graphics'
           : 'work';
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, []);
+
+  const handleInquireService = useCallback((projectType: string) => {
+    setPreselectedInquiryType(projectType);
+    setRoute('contact');
+    window.location.hash = 'contact';
     window.scrollTo({ top: 0, behavior: 'auto' });
   }, []);
 
@@ -146,6 +156,13 @@ export default function App() {
                 forceReducedMotion={forceReducedMotion}
               />
             )}
+            {route === 'services' && (
+              <ServicesPage
+                onSelectProject={handleSelectProject}
+                onInquire={handleInquireService}
+                forceReducedMotion={forceReducedMotion}
+              />
+            )}
             {route === 'project' && (
               <ProjectDetailPage
                 project={activeProject}
@@ -161,7 +178,10 @@ export default function App() {
             )}
             {route === 'about' && <AboutPage />}
             {route === 'contact' && (
-              <ContactPage forceReducedMotion={forceReducedMotion} />
+              <ContactPage
+                forceReducedMotion={forceReducedMotion}
+                initialProjectType={preselectedInquiryType}
+              />
             )}
             {route === 'drifter' && (
               <CharacterSheetPage
@@ -169,6 +189,35 @@ export default function App() {
                 forceReducedMotion={forceReducedMotion}
                 onToggleReducedMotion={() => setForceReducedMotion((v) => !v)}
               />
+            )}
+            {route === 'not-found' && (
+              <section className="max-w-3xl mx-auto px-md sm:px-lg py-3xl text-center flex flex-col items-center gap-lg">
+                <span className="font-label text-label-sm uppercase text-primary bg-blob-peach border-2 border-ink rounded-full px-md py-xs">
+                  404 · Page Not Found
+                </span>
+                <h1 className="font-display text-display-xl-mobile md:text-display-lg text-on-surface uppercase">
+                  Wrong Turn, <span className="text-primary">Partner.</span>
+                </h1>
+                <p className="font-body text-body-lg text-on-surface-variant max-w-prose">
+                  That route doesn&apos;t exist in the studio archive. Head back to the main portfolio or browse selected work.
+                </p>
+                <div className="flex flex-wrap justify-center gap-md">
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('home')}
+                    className="bg-primary text-on-primary border-2 border-ink rounded px-xl py-md shadow-hard font-label text-label-lg uppercase btn-tactile cursor-pointer"
+                  >
+                    Back to Home
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => handleNavigate('work')}
+                    className="bg-surface-card text-ink border-2 border-ink rounded px-xl py-md shadow-hard-sm font-label text-label-lg uppercase btn-tactile cursor-pointer"
+                  >
+                    Explore Work
+                  </button>
+                </div>
+              </section>
             )}
           </motion.div>
         </main>

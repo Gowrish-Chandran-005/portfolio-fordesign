@@ -2,11 +2,11 @@ import React from 'react';
 import {
   ADDITIONAL_CONTRIBUTIONS,
   CREATIVE_INTERESTS,
-  DESIGN_CAPABILITIES,
   DRIFTER_IMAGES,
   EXPERIENCE_TIMELINE,
+  SELECTED_COLLABORATIONS,
+  SKILL_GROUPS,
   STUDIO_STICKERS,
-  TOOLS_AND_SOFTWARE,
 } from '../data/portfolioData';
 import { STAGGER_TIMING } from '../components/motion/motionConfig';
 import {
@@ -19,8 +19,10 @@ import {
 } from '../components/motion/ScrollReveal';
 import { ResilientImage } from '../components/ResilientImage';
 
+// Verified testimonials remain hidden until genuine client/team feedback is provided.
+const VERIFIED_TESTIMONIALS: { quote: string; author: string; role: string }[] = [];
+
 export const AboutPage: React.FC = () => {
-  const softwareList = TOOLS_AND_SOFTWARE.filter((t) => !t.homeOnly);
   const reducedMotion = useAppReducedMotion();
 
   return (
@@ -74,49 +76,84 @@ export const AboutPage: React.FC = () => {
               <p className="font-body text-body-md text-on-surface font-medium text-pretty">
                 I believe good design doesn&apos;t need more elements. It needs better decisions.
               </p>
+              <div className="flex flex-wrap gap-sm pt-xs">
+                <a
+                  href="/resume/Gowrish_Chandran_Design_Resume.pdf"
+                  download="Gowrish_Chandran_Design_Resume.pdf"
+                  className="inline-flex items-center justify-center gap-xs bg-primary text-on-primary border-2 border-ink rounded px-lg py-sm shadow-hard-sm font-label text-label-sm uppercase btn-tactile"
+                >
+                  <span>Download Resume (PDF)</span>
+                  <span className="material-symbols-outlined text-base" aria-hidden="true">
+                    arrow_downward
+                  </span>
+                </a>
+                <a
+                  href="/resume/Gowrish_Chandran_Design_Portfolio.pdf"
+                  download="Gowrish_Chandran_Design_Portfolio.pdf"
+                  className="inline-flex items-center justify-center gap-xs bg-surface-card text-ink border-2 border-ink rounded px-lg py-sm shadow-hard-sm font-label text-label-sm uppercase btn-tactile"
+                >
+                  <span>Portfolio Presentation (PDF)</span>
+                </a>
+              </div>
             </div>
           </ScrollReveal>
         </div>
       </section>
 
-      {/* 2. SKILLS & SOFTWARE (TYPOGRAPHY-LED) + 4. CREATIVE INTERESTS */}
-      <section className="grid grid-cols-1 md:grid-cols-12 gap-xl">
-        <ScrollReveal variant="card" className="md:col-span-6 lg:col-span-7">
-          <div className="bg-surface-card paper-dots border-2 border-ink rounded-card p-lg md:p-xl flex flex-col gap-lg h-full">
-            <div className="flex items-baseline justify-between gap-md">
-              <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
-                Skills &amp; Software
-              </h2>
-              <span className="font-caption italic text-caption text-on-surface-variant">
-                Primary toolkit
-              </span>
-            </div>
-
-            <StaggerContainer
-              stagger={STAGGER_TIMING.tight}
-              className="grid grid-cols-1 sm:grid-cols-2 gap-md my-auto"
-            >
-              {softwareList.map((tool, idx) => (
-                <StaggerItem key={tool.name} variant="slideUp" duration={0.48}>
-                  <div className="border-2 border-ink rounded-md p-md md:p-lg bg-surface flex flex-col justify-between gap-sm h-full hover:bg-blob-peach chip-tactile cursor-default">
-                    <span className="font-label text-label-sm uppercase text-primary tabular-nums">
-                      0{idx + 1}
-                    </span>
-                    <span className="font-headline text-headline-sm text-on-surface">
-                      {tool.name}
-                    </span>
-                  </div>
-                </StaggerItem>
-              ))}
-            </StaggerContainer>
-          </div>
+      {/* 2. PROFESSIONAL SKILLS & SOFTWARE BY DISCIPLINE */}
+      <section className="flex flex-col gap-lg">
+        <ScrollReveal variant="heading" className="flex flex-wrap items-baseline justify-between gap-sm">
+          <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
+            Skills &amp; <span className="text-primary">Capabilities</span>
+          </h2>
+          <span className="font-caption italic text-caption text-on-surface-variant">
+            Organized by discipline &amp; toolkit
+          </span>
         </ScrollReveal>
 
-        <ScrollReveal variant="card" delay={0.1} className="md:col-span-6 lg:col-span-5">
-          <div className="bg-blob-sand border-2 border-ink rounded-card p-lg md:p-xl flex flex-col gap-lg h-full">
-            <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
-              Creative Interests
-            </h2>
+        <StaggerContainer
+          stagger={STAGGER_TIMING.tight}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md"
+        >
+          {SKILL_GROUPS.map((group, idx) => (
+            <StaggerItem key={group.category} variant="slideUp" duration={0.48}>
+              <div className="bg-surface-card paper-dots border-2 border-ink rounded-card p-lg flex flex-col gap-md h-full card-lift">
+                <div className="flex items-center justify-between border-b-2 border-ink pb-xs">
+                  <h3 className="font-headline text-headline-sm text-on-surface">
+                    {group.category}
+                  </h3>
+                  <span className="font-label text-label-sm uppercase text-primary tabular-nums">
+                    0{idx + 1}
+                  </span>
+                </div>
+                <ul className="flex flex-wrap gap-xs">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="px-sm py-xs bg-surface border-2 border-ink rounded-full font-label text-label-sm uppercase text-ink"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
+      </section>
+
+      {/* 3. CREATIVE INTERESTS */}
+      <section>
+        <ScrollReveal variant="card">
+          <div className="bg-blob-sand border-2 border-ink rounded-card p-lg md:p-xl flex flex-col gap-md">
+            <div className="flex flex-wrap items-baseline justify-between gap-sm">
+              <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
+                Creative Interests
+              </h2>
+              <span className="font-caption italic text-caption text-on-surface-variant">
+                Areas of ongoing exploration
+              </span>
+            </div>
             <StaggerContainer
               stagger={STAGGER_TIMING.tight}
               className="flex flex-wrap gap-sm"
@@ -131,36 +168,6 @@ export const AboutPage: React.FC = () => {
             </StaggerContainer>
           </div>
         </ScrollReveal>
-      </section>
-
-      {/* 3. DESIGN CAPABILITIES — WHAT I WORK WITH */}
-      <section className="flex flex-col gap-lg">
-        <ScrollReveal variant="heading" className="flex flex-wrap items-baseline justify-between gap-sm">
-          <h2 className="font-display text-display-md-mobile md:text-display-md uppercase text-on-surface">
-            What I <span className="text-primary">Work With</span>
-          </h2>
-          <span className="font-caption italic text-caption text-on-surface-variant">
-            Design capabilities
-          </span>
-        </ScrollReveal>
-
-        <StaggerContainer
-          stagger={STAGGER_TIMING.tight}
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md"
-        >
-          {DESIGN_CAPABILITIES.map((capability, idx) => (
-            <StaggerItem key={capability} variant="slideUp" duration={0.48}>
-              <div className="bg-surface-card border-2 border-ink rounded-md p-md md:p-lg flex items-baseline gap-md h-full card-lift">
-                <span className="font-label text-label-sm uppercase text-primary tabular-nums shrink-0">
-                  {String(idx + 1).padStart(2, '0')}
-                </span>
-                <span className="font-headline text-body-lg font-bold text-on-surface text-pretty">
-                  {capability}
-                </span>
-              </div>
-            </StaggerItem>
-          ))}
-        </StaggerContainer>
       </section>
 
       {/* 6. DESIGN QUOTE */}
@@ -198,6 +205,21 @@ export const AboutPage: React.FC = () => {
                 <p className="font-body text-body-md text-on-surface-variant text-pretty">
                   {item.summary}
                 </p>
+                {item.contributions && item.contributions.length > 0 && (
+                  <ul className="flex flex-col gap-xs pt-xs border-t border-ink/15">
+                    {item.contributions.map((c) => (
+                      <li
+                        key={c}
+                        className="font-body text-body-md text-on-surface flex items-baseline gap-xs"
+                      >
+                        <span className="text-primary font-bold" aria-hidden="true">
+                          ✦
+                        </span>
+                        <span>{c}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
                 {item.highlight && (
                   <p className="font-caption italic text-caption text-ink pt-xs border-t border-ink/15 mt-auto">
                     {item.highlight}
@@ -207,6 +229,55 @@ export const AboutPage: React.FC = () => {
             </ScrollReveal>
           ))}
         </div>
+
+        {/* Selected Collaborations */}
+        <ScrollReveal variant="card" delay={0.06}>
+          <div className="bg-blob-rose border-2 border-ink rounded-card p-lg md:p-xl flex flex-col gap-md">
+            <div className="flex flex-wrap items-baseline justify-between gap-sm">
+              <h3 className="font-display text-display-md-mobile text-on-surface uppercase">
+                Selected Collaborations
+              </h3>
+              <span className="font-caption italic text-caption text-on-surface-variant">
+                Organizations &amp; creative environments contributed to
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-md pt-xs border-t-2 border-ink">
+              {SELECTED_COLLABORATIONS.map((collab) => (
+                <div
+                  key={collab.name}
+                  className="bg-surface-card border-2 border-ink rounded-md p-md flex flex-col gap-xs"
+                >
+                  <span className="font-label text-label-sm uppercase text-primary">
+                    {collab.context}
+                  </span>
+                  <span className="font-headline text-headline-sm text-ink">
+                    {collab.name}
+                  </span>
+                  <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                    {collab.scope}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </ScrollReveal>
+
+        {/* Optional Verified Testimonials (Hidden until real feedback is added) */}
+        {VERIFIED_TESTIMONIALS.length > 0 && (
+          <section aria-label="Testimonials" className="grid grid-cols-1 md:grid-cols-2 gap-md">
+            {VERIFIED_TESTIMONIALS.map((t) => (
+              <blockquote
+                key={t.author}
+                className="bg-surface-card border-2 border-ink rounded-card p-lg flex flex-col gap-sm"
+              >
+                <p className="font-body text-body-md text-on-surface">&ldquo;{t.quote}&rdquo;</p>
+                <footer className="font-caption italic text-caption text-primary">
+                  — {t.author}, {t.role}
+                </footer>
+              </blockquote>
+            ))}
+          </section>
+        )}
 
         {/* Additional Creative Contributions */}
         <ScrollReveal variant="card" delay={0.08}>
